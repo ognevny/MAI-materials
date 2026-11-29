@@ -1,4 +1,4 @@
-#import "meta.typ": Ddd, conf, const
+#import "meta.typ": Ddd, Re, conf, const
 
 #show: conf.with(
   title: "Семинары по Гидравлике",
@@ -6,8 +6,6 @@
   date: datetime(year: 2026, month: 09, day: 07),
   head: [Семинары по Гидравлике],
 )
-
-#let Re = math.op("Re")
 
 #outline()
 #pagebreak(weak: true)

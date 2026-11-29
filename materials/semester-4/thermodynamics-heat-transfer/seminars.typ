@@ -1,4 +1,4 @@
-#import "meta.typ": Ddd, conf
+#import "meta.typ": Bi, Ddd, Fo, Gr, Nu, Pe, Pr, Re, St, conf
 #import "@preview/physica:0.9.8": dd, dv, evaluated
 
 #show: conf.with(
@@ -7,16 +7,6 @@
   date: datetime(year: 2026, month: 04, day: 09),
   head: [Семинары по Термодинамике и теплопередаче],
 )
-
-// Критерии
-#let Bi = math.op("Bi")
-#let Fo = math.op("Fo")
-#let Gr = math.op("Gr")
-#let Nu = math.op("Nu") // большая ню вряд ли возникнет
-#let Pe = math.op("Pe")
-#let Pr = math.op("Pr", limits: false) // стандартный оператор почему-то имеет пределы, а не индексы
-#let Re = math.op("Re") // стандартный здесь точно не нужен
-#let St = math.op("St")
 
 #outline()
 #pagebreak(weak: true)

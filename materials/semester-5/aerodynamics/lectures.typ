@@ -1,4 +1,4 @@
-#import "meta.typ": Ddd, conf, const, grad
+#import "meta.typ": Ddd, Eu, Fr, Kn, Nu, Nw, Re, Sh, conf, const, grad
 #import "@preview/physica:0.9.8": dd, dv, evaluated, mdet, pdv
 
 #show: conf.with(
@@ -8,13 +8,6 @@
   head: [Лекции по Аэродинамике],
 )
 
-#let Eu = math.op("Eu")
-#let Fr = math.op("Fr")
-#let Kn = math.op("Kn")
-#let Nu = math.op("Nu")
-#let Nw = math.op("Nw")
-#let Re = math.op("Re")
-#let Sh = math.op("Sh")
 #let rot = math.op("rot")
 
 #outline()

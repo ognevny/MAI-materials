@@ -93,3 +93,19 @@
 
 #let Ddd(..args) = $difference(..args)$
 #let ddd(..args) = $dd(..args, d: Delta)$
+
+// Критерии подобия
+#let Bi = math.op("Bi")
+#let Eu = math.op("Eu")
+#let Fo = math.op("Fo")
+#let Fr = math.op("Fr")
+#let Gr = math.op("Gr")
+#let Kn = math.op("Kn")
+#let Ne = math.op("Ne")
+#let Nu = math.op("Nu") // большая ню вряд ли возникнет
+#let Nw = math.op("Nw")
+#let Pe = math.op("Pe")
+#let Pr = math.op("Pr", limits: false) // стандартный оператор почему-то имеет пределы, а не индексы
+#let Re = math.op("Re") // стандартный здесь точно не нужен
+#let Sh = math.op("Sh")
+#let St = math.op("St")

@@ -1520,7 +1520,7 @@ $
 $
 
 #grid(
-  columns: (1fr, 1fr),
+  columns: (1fr, 1.5fr),
   column-gutter: 1em,
   align: horizon,
   [
@@ -1534,3 +1534,149 @@ $
     $
   ],
 )
+
+= Теория пластин
+
+#v(1em)
+
+#grid(
+  columns: (1.5fr, 1fr),
+  column-gutter: 1em,
+  [
+    Пластины -- тела, у которого один из характерных размеров сильно меньше двух других. Эта характеристика называется толщиной, обозначим как $h$. Прерывистой линией обозначена срединная поверхность
+
+    Виды пластин
+    + Тонкие пластины с большими деформациями
+    + Тонкие пластины с малыми деформациями
+    + Толстые пластины (условно толщина больше 1/5 длины или ширины)
+    + Мембраны
+  ],
+  [
+    #figure(
+      image("source-figures/lect11-1.png"),
+    )
+  ],
+)
+
+Пусть функция прогиба $w(x, y)$ -- перемещение срединной поверхности по оси $z$. Малые деформации -- $w <= 1/4 h$. Приведенная теория работает только для типа 2.
+
+Гипотезы Кирхгофа
++ Нормальные к срединной плоскости отрезки остаются прямолинейными и нормальными к деформированной срединной поверхности и сохраняют свою длину
++ Слои, параллельные срединной поверхности не оказывают давления друг на друга ($sigma_z$ пренебрежимо мало)
+
+#grid(
+  columns: (2fr, 1fr),
+  column-gutter: 1em,
+  [
+    Рассмотрим изгиб пластины. Сделаем такой разрез.
+
+    Угол между касательной и линией $m_1 n_1$
+    $
+      alpha_x approx tg alpha_x = pdv(w, x) => alpha_x approx pdv(w, x)
+    $
+
+    Перемещение по оси $x$
+    $
+      u_x = -z sin alpha_x approx -z alpha_x => u_x approx -z pdv(w, x)
+    $
+
+    Соответственно перемещение по оси $y$
+    $
+      u_y = -z pdv(w, y)
+    $
+  ],
+  [
+    #figure(
+      image("source-figures/lect11-2.png"),
+    )
+  ],
+)
+
+Проекция $m_1 n_1$ на ось $z$ равна $m_1 n_1 cos alpha_x approx m_1 n_1$. Будем считать $u_z = w(x, y)$.
+
+Получим соотношения Коши для данного случая
+$
+  epsilon_(x x) = pdv(u_x, x), space epsilon_(y y) = pdv(u_y, y), space epsilon_(z z) = pdv(u_z, z) \
+  gamma_(x y) = pdv(u_x, y) + pdv(u_y, x), space gamma_(y z) = pdv(u_y, z) + pdv(u_z, y), space gamma_(x z) = pdv(u_x, z) + pdv(u_z, x) \
+  epsilon_(x x) = -z pdv(w, x, 2), space epsilon_(y y) = -z pdv(w, y, 2), space epsilon_(z z) approx 0 \
+  gamma_(x y) = -2z pdv(w, x, y), space gamma_(y z) approx 0, space gamma_(x z) approx 0
+$
+
+Из этого получается $sigma_(z z) approx 0$, возникает плосконапряженное состояние
+$
+  & epsilon_(x x) = 1/E sigma_(x x) - nu/E sigma_(y y) \
+  & epsilon_(y y) = 1/E sigma_(y y) - nu/E sigma_(x x) => sigma_(y y) = E epsilon_(y y) + nu sigma_(x x) \
+  & epsilon_(x x) = 1/E sigma_(x x) - nu/E (E epsilon_(y y) + nu sigma_(x x)) = 1/E sigma_(x x) - nu epsilon_(y y) - nu^2/E sigma_(x x) \
+  & epsilon_(x x) = sigma_(x x) (1/E - nu^2/E) - nu epsilon_(y y) \
+  & sigma_(x x) (1 - nu^2)/E = epsilon_(x x) + nu epsilon_(y y) => sigma_(x x) = (epsilon_(x x) + nu epsilon_(y y)) dot E/(1 - nu^2)
+$
+
+Итого получим закон Гука для плоскодеформированного состояния
+$
+  sigma_(x x) = E/(1 - nu^2) (epsilon_(x x) + nu epsilon_(y y)) \
+  sigma_(x x) = E/(1 - nu^2) (epsilon_(y y) + nu epsilon_(x x)) \
+  sigma_(x y) = G gamma_(x y) = E/(2(1 + nu)) gamma_(x y)
+$
+Подставив сюда значения из формул выше
+$
+  sigma_(x x) = -(E z)/(1 - nu^2) (pdv(w, x, 2) + nu pdv(w, y, 2)) \
+  sigma_(y y) = -(E z)/(1 - nu^2) (pdv(w, y, 2) + nu pdv(w, x, 2)) \
+  sigma_(x y) = -(E z)/(1 + nu) pdv(w, x, y) \
+  sigma_(x z) = G gamma_(x z) \
+  sigma_(y z) = G gamma_(y z)
+$
+
+#grid(
+  columns: (1fr, 1fr),
+  column-gutter: 1em,
+  [
+    Вырежем элемент из пластины.
+
+    $
+      dd(P_x) = integral_(-h/2)^(h/2) sigma_(x x) dd(y, z)
+    $
+
+    Силы считаются погонно. Погонная нормальная сила
+    $
+      N_x = integral_(-h/2)^(h/2) sigma_(x x) dd(z) space [Н/"мм"]
+    $
+  ],
+  [
+    #figure(
+      image("source-figures/lect11-3.png"),
+    )
+  ],
+)
+
+Также вводим
+$
+  N_y = integral_(-h/2)^(h/2) sigma_(y y) dd(z)
+$
+
+Касательные погонные нагрузки
+$
+  N_(x y) = integral_(-h/2)^(h/2) sigma_(x y) dd(z)
+$
+
+Погонный изгибающий момент
+$
+  M_x = integral_(-h/2)^(h/2) sigma_(x x) z dd(z) \
+  M_y = integral_(-h/2)^(h/2) sigma_(y y) z dd(z)
+$
+
+Погонный сдвигающий момент
+$
+  M_(x y) = M_(y x) = integral_(-h/2)^(h/2) sigma_(x z) z dd(z)
+$
+
+Погонные перерезывающие силы
+$
+  Q_x = integral_(-h/2)^(h/2) sigma_(x z) dd(z) \
+  Q_y = integral_(-h/2)^(h/2) sigma_(y z) dd(z)
+$
+
+Подставим напряжение в $N_x$
+$
+  N_x = -E/(1 - nu^2) (pdv(w, x, 2) + nu pdv(w, y, 2)) integral_(-h/2)^(h/2) z dd(z) = 0
+$
+Аналогично $N_y = N_(x y) = 0$.

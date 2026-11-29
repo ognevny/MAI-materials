@@ -129,3 +129,127 @@ $
     Далее используется закон Гука в трехмерной форме для нахождения напряжений.
   ],
 )
+
+= Изгиб балки
+
+#v(1em)
+
+#figure(
+  image("source-figures/sem2-1.png"),
+)
+
+Для балки справа построена эпюра $sigma$
+$
+  sigma = M/I y
+$
+
+Возьмем тавр (посередине рисунка), найдем его центр тяжести
+$
+  y_"цт" = (sum y_("цт" i) A_i)/(sum A_i) = (2 dot 10 dot 9 + 8 dot 2 dot 4)/(2 dot 10 + 8 dot 2) = 6.78
+$
+
+Посчитаем момент инерции тавра
+$
+  I_(x x) = I_(x x)_1 + I_(x x)_2 = (b_1 h_1^3)/12 + A_1 (9 - 6.78)^2 + (b_2 h_2^3)/12 + A_2 (6.78 - 4)^2 = 314
+$
+
+#grid(
+  columns: (1.5fr, 1fr),
+  column-gutter: 1em,
+  [
+    Вырежем элемент из балки
+    $
+      sigma = (M + dd(M))/I y
+    $
+
+    $
+      sum x: integral_A (M + dd(M))/I y dd(A) - integral_A M/I y dd(A) - & tau d dd(x) = 0, \
+                                                                     S = & tau b dd(x)
+    $
+
+    $
+      tau b dd(x) = integral_A dd(M)/I y dd(A) = dd(M)/I integral_A y dd(A),
+    $
+    где $integral_A y dd(A) = S_z^"отс"$
+
+    Получаем формулу Журавского
+    $
+      tau = (dd(M) S_z^"отс")/(dd(x) I b) = (Q S_z^"отс")/(b I)
+    $
+  ],
+  [
+    #figure(
+      image("source-figures/sem2-2.png"),
+    )
+  ],
+)
+
+#grid(
+  columns: (2.5fr, 1fr),
+  column-gutter: 1em,
+  [
+    Воспользуемся формулой Журавского для прямоугольного сечения
+    $
+      I_(x x) = (b h^3)/12
+    $
+
+    $
+      tau & = (Q S_x^"отс")/(b I_(x x)) = (12Q S_x^"отс")/(b dot b h^3) = (12Q cancel(b) (h/2 - y) dot (y + (h/2 - y)/2))/(cancel(b) dot b h^3) = \
+      & = (12Q (h/2 - y) dot 1/2 (h/2 + y))/(b h^3) = (6Q (h^2/4 - y^2))/(b h^3)
+    $
+
+    $
+      tau(0) = 3/2 Q/(b h)
+    $
+  ],
+  [
+    #figure(
+      image("source-figures/sem2-3.png"),
+    )
+  ],
+)
+
+#grid(
+  columns: (5fr, 1fr),
+  column-gutter: 1em,
+  [
+    Возьмем тот же тавр, $I_(x x) = 314$, возьмем $Q = 10000$. Выделим точки, где меняется ширина (смотрите численные обозначения выше)
+    $
+      tau_1 = tau_5 = 0 \
+      tau_2 = (10000 dot 20 dot 2.22)/(10 dot 314) = 141 \
+      tau_3 = (10000 dot 20 dot 2.22)/(2 dot 314) = 707 \
+      tau_4 = (10000 dot 2 dot 6.78 dot 6.78/2)/(2 dot 314) = 732
+    $
+
+    Пунктиром на эпюре обозначается более правильная линия, полученные значения -- неточность формулы Журавского.
+  ],
+  [
+    #figure(
+      image("source-figures/sem2-4.png"),
+    )
+  ],
+)
+
+Введем поток касательных сил
+$
+  q = tau b
+$
+
+В сечении 2-2 имеем $q_2 = 1410 Н/м$
+
+#grid(
+  columns: (1fr, 2fr),
+  column-gutter: 1em,
+  align: center + horizon,
+  [
+    #figure(
+      image("source-figures/sem2-5.png"),
+    )
+  ],
+  [
+    Напряжение среза
+    $
+      sigma_"ср" = P/((pi d^2)/4)
+    $
+  ],
+)
