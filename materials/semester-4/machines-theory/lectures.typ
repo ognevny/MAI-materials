@@ -64,6 +64,7 @@
 #grid(
   columns: (1fr, 2.5fr),
   column-gutter: 1em,
+  align: horizon,
   [
     #figure(
       image("source-figures/lect1-1.png"),
@@ -76,6 +77,7 @@
 #grid(
   columns: (1fr, 3.5fr),
   column-gutter: 1em,
+  align: horizon,
   [
     #figure(
       image("source-figures/lect1-2.png"),
@@ -262,7 +264,7 @@
 )
 
 #grid(
-  columns: (1fr, 2fr),
+  columns: (1fr, 3fr),
   column-gutter: 1em,
   [
     #figure(
@@ -405,7 +407,7 @@
 #v(1em)
 
 #grid(
-  columns: (1fr, 1fr),
+  columns: (1fr, 1.5fr),
   column-gutter: 1em,
   [
     #figure(
@@ -443,98 +445,100 @@
 #v(1em)
 
 #grid(
-  columns: (1fr, 1fr),
+  columns: (1fr, 1.5fr),
   column-gutter: 1em,
   [
     #figure(
-      (
-        image("source-figures/lect4-1.png"),
-        image("source-figures/lect4-2.png"),
-      ).join(),
+      image("source-figures/lect4-1.png"),
     )
   ],
   [
-    $display(
-      a_B = &un(un(a_B^n))& + &un(un(a_B^tau))& \
-      &omega_1^2 dot L_(A B)& &epsilon dot L_(A B)& \
-      &parallel A B& &perp A B
-    )$
-
-    $display(
-      a_C = &un(un(a_c^n))& + &un(a_c^tau)& = un(un(a_B)) + &un(un(a_(C B)^n))& + &un(a_(C B)^tau)& \
-      &omega_D^2 dot L_(C D)& &perp C D& &omega_2^2 dot L_(B C)& &perp C B& \
-      &parallel A B &space &parallel B C &space
-    )$
-
-    $
-      mu_a = (P_a b^*)/a_B^n = (P_a n_b)/a_B^n space ["мм"/frac(м, с^2, style: "horizontal")]
-    $
-
-    $display(a_C^tau = (n_(c d) C)/l_(C D))$
-
-    "Вот вы будете сидеть и думать, а как он поделил миллиметры на метры и получил метры. Он что, волшебник? Да, волшебник."
-
-    $
-      epsilon_1 = a_B^tau/L_(A B)
-    $
+    #figure(
+      image("source-figures/lect4-2.png"),
+    )
   ],
 )
+
+$display(
+  a_B = &un(un(a_B^n))& + &un(un(a_B^tau))& \
+  &omega_1^2 dot L_(A B)& &epsilon dot L_(A B)& \
+  &parallel A B& &perp A B
+)$
+
+$display(
+  a_C = &un(un(a_c^n))& + &un(a_c^tau)& = un(un(a_B)) + &un(un(a_(C B)^n))& + &un(a_(C B)^tau)& \
+  &omega_D^2 dot L_(C D)& &perp C D& &omega_2^2 dot L_(B C)& &perp C B& \
+  &parallel A B &space &parallel B C &space
+)$
+
+$
+  mu_a = (P_a b^*)/a_B^n = (P_a n_b)/a_B^n space ["мм"/frac(м, с^2, style: "horizontal")]
+$
+
+$display(a_C^tau = (n_(c d) C)/l_(C D))$
+
+"Вот вы будете сидеть и думать, а как он поделил миллиметры на метры и получил метры. Он что, волшебник? Да, волшебник."
+
+$
+  epsilon_1 = a_B^tau/L_(A B)
+$
 
 === Задача 2
 
 #v(1em)
 
 #grid(
-  columns: (1fr, 1fr),
+  columns: (1.5fr, 1fr),
   column-gutter: 1em,
   [
     #figure(
-      (
-        image("source-figures/lect4-3.png"),
-        image("source-figures/lect4-4.png", width: 80%),
-      ).join(),
+      image("source-figures/lect4-3.png"),
     )
   ],
   [
-    1 -- вращательное движение; 2 -- плоское движение; 3 -- поступательное движение.
-
-    $display(
-      &un(un(V_B))& = omega_1 dot L_(A B) \
-      &perp A B&
-    )$
-
-    $
-      mu_v = (P_v b)/v_B space ["мм"/frac(м, с, style: "horizontal")]
-    $
-
-    $display(
-      &un(ov(V_C))& = un(un(ov(V_B))) + &un(ov(V_(C B)))& \
-      &parallel y y& &perp A B&
-    )$
-
-    $display(
-      a_B = &un(un(a_B^n))& + &un(un(a_B^tau))& \
-      &omega_1^2 L_(A B)& &epsilon_1 L_(A B)& \
-      &parallel A B& &perp A B&
-    )$
-
-    $
-      mu_a = (P_a n_b)/a_B^n
-    $
-
-    $display(
-      &un(un(ov(a_C)^n))& + &un(ov(a_C)^tau)& = un(un(ov(a_B))) + &un(un(ov(a_B)^n))& + &un(ov(a_C)^n)& \
-      &omega_B^2 L_(C D)& &perp C D& &omega_2^2 L_(B C)& &perp C B& \
-      &parallel C D& && &parallel B C &&
-    )$
-
-    $display(
-      &un(un(ov(a_C)))& = un(un(ov(a_B))) + &un(un(ov(a_B)^n))& + &un(ov(a_C)^n)& \
-      &parallel y y& &parallel B C& &perp C B& \
-      && &omega_2^2 L_(B C)& &&
-    )$
+    #figure(
+      image("source-figures/lect4-4.png"),
+    )
   ],
 )
+
+1 -- вращательное движение; 2 -- плоское движение; 3 -- поступательное движение.
+
+$display(
+  &un(un(V_B))& = omega_1 dot L_(A B) \
+  &perp A B&
+)$
+
+$
+  mu_v = (P_v b)/v_B space ["мм"/frac(м, с, style: "horizontal")]
+$
+
+$display(
+  &un(ov(V_C))& = un(un(ov(V_B))) + &un(ov(V_(C B)))& \
+  &parallel y y& &perp A B&
+)$
+
+$display(
+  a_B = &un(un(a_B^n))& + &un(un(a_B^tau))& \
+  &omega_1^2 L_(A B)& &epsilon_1 L_(A B)& \
+  &parallel A B& &perp A B&
+)$
+
+$
+  mu_a = (P_a n_b)/a_B^n
+$
+
+$display(
+  &un(un(ov(a_C)^n))& + &un(ov(a_C)^tau)& = un(un(ov(a_B))) + &un(un(ov(a_B)^n))& + &un(ov(a_C)^n)& \
+  &omega_B^2 L_(C D)& &perp C D& &omega_2^2 L_(B C)& &perp C B& \
+  &parallel C D& && &parallel B C &&
+)$
+
+$display(
+  &un(un(ov(a_C)))& = un(un(ov(a_B))) + &un(un(ov(a_B)^n))& + &un(ov(a_C)^n)& \
+  &parallel y y& &parallel B C& &perp C B& \
+  && &omega_2^2 L_(B C)& &&
+)$
 
 === Задача 3
 
@@ -789,7 +793,7 @@ $i < 1$ -- мультипликатор
 Для передачи гибким звеном $ i_12 = omega_1/omega_2 = (O_2 P)/(O_1 P) $
 
 #figure(
-  image("source-figures/lect6-6.png"),
+  image("source-figures/lect6-6.png", width: 80%),
 )
 
 == Одноступенчатые передачи, в которых нет звеньев с подвижными осями вращения
@@ -850,7 +854,7 @@ $
 #v(1em)
 
 #grid(
-  columns: (1fr, 1fr),
+  columns: (1fr, 1.5fr),
   column-gutter: 1em,
   [
     #figure(
@@ -875,8 +879,9 @@ $
 #v(1em)
 
 #grid(
-  columns: (1fr, 1fr),
+  columns: (1fr, 1.5fr),
   column-gutter: 1em,
+  align: horizon,
   [
     #figure(
       image("source-figures/lect8-1.png"),
@@ -1671,10 +1676,10 @@ $
 
 Мощность ещё называют эффективной мощностью
 $
-  & N_д = (integral_0^(phi_ц) M_д dd(phi))/t_ц \
-  & integral_0^(phi_ц) M_д dd(phi) = M_д_"ср" dot phi_ц \
-  & phi_ц/t_ц = omega_"ср" \
-  & N_д = M_д_"ср" dot omega_"ср"
+  & N_д = (integral_0^(phi_ц) M_д dd(phi))/t_ц, \
+  & integral_0^(phi_ц) M_д dd(phi) = M_д_"ср" dot phi_ц, \
+  & phi_ц/t_ц = omega_"ср", \
+  & N_д = M_д_"ср" dot omega_"ср",
 $
 где $phi_ц$ -- угол поворота за один динамический цикл, $t_ц$ -- время одного динамического цикла.
 

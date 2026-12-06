@@ -453,7 +453,7 @@ $
 #block(breakable: false)[Доказательство
 
   $display(dv(ov(K)_O, t) = sum_j ov(M)_O (ov(F)_j^((e))) = sum_j [ov(r)_j, ov(F)_j^((e))]), ov(r)_j = ov(r)_c + ov(rho)_j \
-  display(dv(ov(K)_O, t) = sum_j [ov(r)_c, ov(F)_j^((e))] + sum_j [ov(rho)_j, ov(F)_j^((e))] = [ov(r)_c, sum_j ov(F)_j^((e))] + sum_j ov(M)_c (ov(F)_j^((e)))\; dv(ov(K)_O, t) = [ov(r)_c; M ov(W)_c] + \ + sum_j ov(M)_c (ov(F)_j^((e)))) \
+  display(dv(ov(K)_O, t) = sum_j [ov(r)_c, ov(F)_j^((e))] + sum_j [ov(rho)_j, ov(F)_j^((e))] = [ov(r)_c, sum_j ov(F)_j^((e))] + sum_j ov(M)_c (ov(F)_j^((e)))\; dv(ov(K)_O, t) = [ov(r)_c; M ov(W)_c] + sum_j ov(M)_c (ov(F)_j^((e)))) \
   display(M ov(W)_c = sum_j ov(F)_j^((e))) \
   display(dv(ov(K)_O, t) = dv(ov(K)_c, t) + [dv(ov(r)_c, t), M ov(V)_c] + [ov(r)_c, dv(, t) (M ov(V)_c)] = dv(ov(K)_c, t) + [ov(r)_c, M ov(W)_c]) \
   display(dv(ov(K)_c, t) + cancel([ov(r)_c, M ov(W)_c]) = cancel([ov(r)_c; M ov(W)_c]) + sum_j ov(M)_c (ov(F)_j^((e))))$]
@@ -488,7 +488,7 @@ $
 #v(1em)
 
 #grid(
-  columns: (1fr, 1fr),
+  columns: (1.5fr, 1fr),
   column-gutter: 1em,
   [
     $m ov(W) = ov(F) + ov(R)$ \

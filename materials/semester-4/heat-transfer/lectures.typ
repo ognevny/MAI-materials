@@ -252,7 +252,7 @@ $b$ определяется экспериментально
 #v(1em)
 
 #grid(
-  columns: (1fr, 4fr),
+  columns: (1fr, 4.5fr),
   column-gutter: 1em,
   [
     #figure(
@@ -280,8 +280,7 @@ $
 $
 
 $display(
-  dd(T) = pdv(T, tau) dd(tau) \
-  dd(I) = dd(tau) integral_V C rho pdv(T, tau) dd(V) \
+  dd(T) = pdv(T, tau) dd(tau) \, space dd(I) = dd(tau) integral_V C rho pdv(T, tau) dd(V) \
   -dd(tau) integral_V "div"ov(q) dd(V) + dd(tau) integral_V q_V dd(V) = dd(tau) integral_V rho C_p pdv(T, tau) dd(V)
 )$
 

@@ -434,9 +434,7 @@ $
   epsilon_(x x) = 1/E (sigma_(x x) - nu (sigma_(y y) + sigma_(z z))) \
   epsilon_(y y) = 1/E (sigma_(y y) - nu (sigma_(x x) + sigma_(z z))) \
   epsilon_(z z) = 1/E (sigma_(z z) - nu (sigma_(x x) + sigma_(y y))) \
-  gamma_(x y) = 1/G sigma_(x y) \
-  gamma_(y z) = 1/G sigma_(y z) \
-  gamma_(z x) = 1/G sigma_(z x)
+  gamma_(x y) = 1/G sigma_(x y); space gamma_(y z) = 1/G sigma_(y z); space gamma_(z x) = 1/G sigma_(z x)
 $
 
 Суммарно получим
@@ -452,7 +450,7 @@ $
 
 Итого
 $
-  theta = underbrace((3(1 - 2mu))/E, K space ("или" B) \ "объемный модуль" \ "упругости") sigma_0
+  theta = underbrace((3(1 - 2mu))/E, K space ("или" B) \ sscript("объемный модуль упругости")) sigma_0
 $
 
 Запишем
@@ -1680,3 +1678,250 @@ $
   N_x = -E/(1 - nu^2) (pdv(w, x, 2) + nu pdv(w, y, 2)) integral_(-h/2)^(h/2) z dd(z) = 0
 $
 Аналогично $N_y = N_(x y) = 0$.
+
+#grid(
+  columns: (1fr, 3fr),
+  column-gutter: 1em,
+  [
+    #figure(
+      image("source-figures/lect12-1.png"),
+    )
+  ],
+  [
+    Кривизна#footnote[Обозначается как #sym.kappa или k]
+    $
+      1/r_x = pdv(, x) (pdv(w, x)) = kappa_x, space 1/r_y = pdv(, y) (pdv(w, y)) = kappa_y
+    $
+    Кручение
+    $
+      1/r_(x y) = pdv(, x) (pdv(w, y)) = kappa_(x y)
+    $
+    В матричном виде
+    $
+      mat(kappa_x, kappa_(x y); kappa_(x y), kappa_y)
+    $
+
+    Для кривизны можно так же рисовать круг Мора.
+
+    Первый инвариант -- Гауссова кривизна -- $kappa_1 kappa_2$, второй инвариант -- средняя кривизна -- $kappa_x + kappa_y$
+  ],
+)
+
+Вернемся к той пластине. Подставим напряжения в погонные моменты
+$
+  & M_x = -E/(1 - mu^2) (pdv(w, x, 2) + mu pdv(w, y, 2)) integral_(-h/2)^(h/2) z^2 dd(z), \
+  & M_x = -D (pdv(w, x, 2) + mu pdv(w, y, 2)), \
+  & M_y = -D (pdv(w, y, 2) + mu pdv(w, x, 2)), \
+  & M_(x y) = -D (1 - mu) pdv(w, x, y)
+$
+где $D = (E h^3)/(12(1 - mu^2))$ -- изгибная жесткость пластины (цилиндрическая жесткость).
+
+#grid(
+  columns: (1fr, 1fr),
+  column-gutter: 1em,
+  [
+    #figure(
+      image("source-figures/lect12-2.png"),
+    )
+  ],
+  [
+    Вывод уравнения Софи Жермен
+    $
+      sum z: (Q_x + pdv(Q_x, x) dd(x)) dd(y) - Q_x dd(y) + \ + (Q_y + pdv(Q_y, y) dd(y)) dd(x) - Q_y dd(x) + P dd(x, y) = 0, \
+      pdv(Q_x, x) + pdv(Q_y, y) + p = 0, \
+      sum M_"I I": (M_x + pdv(M_x, x) dd(x)) dd(y) - M_x dd(y) + \ + (M_(x y) + pdv(M_(x y), y) dd(y)) dd(x) - M_(x y) dd(x) - \ - (Q_x + pdv(Q_x, x) dd(x)) dd(y) dd(x)/2 - Q_x dd(y) dd(x)/2 = 0,
+    $
+
+  ],
+)
+
+$
+  Q_x = pdv(M_x, x) + pdv(M_(x y), y) = -D pdv(, x) (pdv(w, x, 2) + mu pdv(w, x, y)) - D (1 - mu) (pdv(w, x, y)) = -D pdv(, x) (pdv(w, x, 2) + pdv(w, y, 2)) = -D pdv(, x) laplace w, \
+  Q_y = pdv(M_y, y) + pdv(M_(x y), x) = -D pdv(, y) laplace w,
+$
+где $laplace = nabla^2 = pdv(, x, 2) + pdv(, y, 2)$
+
+Получим искомое уравнение
+$
+  -D pdv(, x, 2) nabla^2 w - D pdv(, y, 2) nabla^2 w + p = 0 => #rect[$ D nabla^2 nabla^2 w = p $] \
+  D (pdv(w, x, 4) + 2pdv(w, x, y, [2, 2]) + pdv(w, y, 4)) = p(x, y)
+$
+
+Могут использоваться следующие граничные условия
++ #grid(
+    columns: (3fr, 1fr),
+    column-gutter: 1em,
+    [
+      Жесткая заделка
+
+      $x = 0$, $x = a$: $w = 0$, $pdv(w, x) = 0$
+    ],
+    [
+      #figure(
+        image("source-figures/lect12-3.png"),
+      )
+    ],
+  )
++ #grid(
+    columns: (3fr, 1fr),
+    column-gutter: 1em,
+    [
+      Шарнирная опора
+
+      $x = 0$, $x = a$: $w = 0$, $pdv(w, x, 2) = 0$
+
+      $y = 0$, $y = a$: $w = 0$, $pdv(w, y, 2) = 0$
+    ],
+    [
+      #figure(
+        image("source-figures/lect12-4.png"),
+      )
+    ],
+  )
++ #grid(
+    columns: (3fr, 1fr),
+    column-gutter: 1em,
+    [
+      Свободный край (на рисунке $x = a$)
+
+      $M_x, M_(x y), Q_x = 0$
+
+      #grid(
+        columns: (1.5fr, 1fr),
+        column-gutter: 1em,
+        [
+          #figure(
+            image("source-figures/lect12-6.png"),
+          )
+        ],
+        [
+          Обобщенная перерезывающая сила Кирхгофа
+          $
+            Q^* = Q_x + pdv(M_(x y), y)
+          $
+        ],
+      )
+
+      Тогда условия можно записать как $M_x = 0$, $Q^* = 0$
+    ],
+    [
+      #figure(
+        image("source-figures/lect12-5.png"),
+      )
+    ],
+  )
+
+Запишем
+$
+  pdv(w, x, 2) + mu pdv(w, y, 2) = -M_x/D,
+$
+отсюда
+$
+  sigma_(x x) = (12M_x)/h^3 z
+$
+
+Аналогично
+$
+  sigma_(y y) = (12M_y)/h^3 z \
+  sigma_(x y) = (12M_(x y))/h^3 z
+$
+
+Имеем
+$
+  sigma_(x x)_max = +-(6M_x)/h^2, space sigma_(y y)_max = +-(6M_y)/h^2, space sigma_(x y)_max = +-(6M_(x y))/h^2
+$
+
+Найдем остальные уравнения из уравнений равновесия
+$
+  pdv(sigma_(x x), x) + pdv(sigma_(x y), y) + pdv(sigma_(x z), z) = 0 \
+  pdv(sigma_(x y), x) + pdv(sigma_(y y), y) + pdv(sigma_(y z), z) = 0 \
+  pdv(sigma_(x z), x) + pdv(sigma_(y z), y) + pdv(sigma_(z z), z) = 0
+$
+
+Подставим известные значения
+$
+  pdv(sigma_(x z), z) -(12z)/h^3 (pdv(M_x, x) + pdv(M_(x y), y)) => sigma_(z x) = -(6z^2)/h^3 Q_x + f(x, y) \
+  sigma_(z x) (h/2) = -6/h^3 dot (h/2)^2 + f(x, y) = 0 => f(x, y) = (3Q_x)/(2h) \
+  sigma_(z x) = (3Q_x)/(2h) (1 - (4z^2)/h^2), space sigma_(y z) = (3Q_y)/(2h) (1 - (4z^2)/h^2)
+$
+$f(x, y)$ получили из граничных условий -- на гранях напряжений нет.
+
+$
+  sigma_(z x)_max = (3Q_x)/(2h), space sigma_(z y)_max = (3Q_y)/(2h)
+$
+
+Найдем $sigma_(z z)$
+$
+  pdv(sigma_(z z), z) = (3p)/(2h) (1 - (4z^2)/h^2) => sigma_(z z) = p/2 (1 + (3z)/h - (4z^3)/h^3)
+$
+
+#grid(
+  columns: (1fr, 1.5fr),
+  column-gutter: 1em,
+  [
+    #figure(
+      image("source-figures/lect12-7.png"),
+    )
+  ],
+  [
+    Граничные условия
+
+    $x = 0$, $x = a$: $w = 0$, $pdv(w, x, 2) = 0$; $y = 0$, $y = b$: $w = 0$, $pdv(w, y, 2) = 0$
+
+    Найдем решение в виде
+    $
+      w = sum_(m=1)^oo sum_(n=1)^oo A_(m n) sin (m pi x)/a sin (n pi y)/b
+    $
+
+    Подставим в уравнение Софи Жермен
+    $
+      D (pdv(w, x, 4) + 2pdv(w, x, y, [2, 2]) + pdv(w, y, 4)) = p(x, y) \
+    $
+  ],
+)
+
+$
+  D sum_(m=1)^oo sum_(n=1)^oo A_(m n) [((m pi)/a)^4 + 2((m pi)/a)^2 ((n pi)/b)^2 + ((n pi)/b)^4] sin (m pi x)/a sin (m pi y)/b = p(x, y)
+$
+
+Введем $gamma = a/b$
+$
+  (pi^4 D)/a^4 sum_(m=1)^oo sum_(n=1)^oo A_(m n) (m^2 + gamma^2 n^2)^2 sin (m pi x)/a sin (m pi y)/b = p(x, y)
+$
+
+Представим функцию $f(x)$ на участке $[0, a]$ в виде ряда Фурье
+$
+  f(x) = sum_(m=1)^oo a_m sin (m pi x)/n, \
+  a_m = 2/a integral_0^a f(x) sin (m pi x)/a dd(x)
+$
+
+Тогда функция $p(x, y)$
+$
+  p(x, y) = sum_(m=1)^oo sum_(n=1)^oo B_(m n) sin (m pi x)/a sin (m pi y)/b, \
+  B_(m n) = 4/(a b) integral_0^a integral_0^b p(x, y) sin (m pi x)/a sin (m pi y)/b dd(x, y)
+$
+
+Отсюда получим
+$
+  A_(m n) = (a^4 B_(m n))/(pi^4 D (m^2 + gamma^2 n^2))
+$
+
+Пусть $p(x, y) = const$, тогда
+$
+  B_(m n) = (4p)/(a b) integral_0^a sin (m pi x)/a dd(x) integral_0^b sin (n pi y)/b dd(y)
+$
+
+После интегрирования получим
+$
+  B_(m n) = (16p)/(pi^2 m n),
+$
+при этом и $m$ и $n$ нечетны.
+
+$
+  A_(m n) = (16p a^4)/(pi^6 D m n (m^2 + gamma^2 n^2)^2)
+$
+
+Итого
+$
+  w(x, y) = (16p a^4)/(pi^6 D) sum_(m=1,3,...)^oo sum_(n=1,3,...)^oo (sin (m pi x)/a sin (m pi y)/b)/(m n (m^2 + gamma^2 n^2)^2)
+$

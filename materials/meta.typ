@@ -66,6 +66,26 @@
     it
   }
 
+  let __integral_types = ([#math.integral], [#math.integral.double], [#math.integral.triple], [#math.integral.cont])
+  let __integral_style = (font: "New Computer Modern Math", stylistic-set: 2)
+
+  show math.integral: set text(..__integral_style)
+  show math.integral.double: set text(..__integral_style)
+  show math.integral.triple: set text(..__integral_style)
+  show math.integral.cont: set text(..__integral_style)
+
+  show math.attach: it => {
+    if it.base in __integral_types {
+      let temp = it.fields()
+      math.attach(
+        math.limits.with(inline: false)(temp.remove("base")),
+        ..temp,
+      )
+    } else {
+      it
+    }
+  }
+
   doc
 }
 
@@ -92,7 +112,7 @@
 #let un(var) = $underline(#var)$
 
 #let Ddd(..args) = $difference(..args)$
-#let ddd(..args) = $dd(..args, d: Delta)$
+#let ddd(..args) = $dd(..args, d: delta)$
 
 // Критерии подобия
 #let Bi = math.op("Bi")

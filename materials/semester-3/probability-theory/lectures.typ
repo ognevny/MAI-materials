@@ -100,9 +100,9 @@
 
 Сложение, умножение, разность ($\\$), симметрическая разность ($plus.o$).
 
-Дистрибутивность $ A (B + C) = A B + A C; (A + B) (A + C) $
+Дистрибутивность $A (B + C) = A B + A C$; $(A + B) (A + C)$
 
-Формула де Моргана $ ov(A + B) = ov(A) dot ov(B); ov(A B) = ov(A) + ov(B) $
+Формула де Моргана $ov(A + B) = ov(A) dot ov(B)$; $ov(A B) = ov(A) + ov(B)$
 
 == Вероятность события
 
@@ -110,11 +110,11 @@
 
 #v(1em)
 
-+ Полная группа событий образует совокупность событий $A_1, A_2, ..., A_n => sum_i A_i = Omega; A_i A_j = nothing space forall i != j$
++ Полная группа событий образует совокупность событий $A_1, A_2, ..., A_n => sum_i A_i = Omega$; $A_i A_j = nothing space forall i != j$
 + События называются равновозможными, если в результате эксперимента появляются одинаково часто
 
 $
-  P(A) = m/n; P(Omega) = 1; P(nothing) = 0; 0 < P(A) < 1 (A != Omega, A != nothing) => 0 <= P(A) <= 1
+  P(A) = m/n; P(Omega) = 1; space P(nothing) = 0; space 0 < P(A) < 1 (A != Omega, A != nothing) => 0 <= P(A) <= 1
 $
 
 ==== Недостатки КОВ
@@ -493,27 +493,40 @@ $f(x) = F'(x) = display(lim_(Ddd(x) -> 0)) (F(x + Ddd(x)) - F(x))/Ddd(x)$
 
 #v(1em)
 
-Модой СВ называется её наиболее вероятное значение $ P(X = M_o (X)) = max_i P(X = x_i) $
+#grid(
+  columns: (2fr, 1fr),
+  column-gutter: 1em,
+  [
+    #figure(
+      image("source-figures/lect5-1.png"),
+      caption: [],
+    ) <мода>
+  ],
+  [
+    Модой СВ называется её наиболее вероятное значение
+    $
+      P(X = M_o (X)) = max_i P(X = x_i)
+    $
 
-#figure(
-  image("source-figures/lect5-1.png"),
-  caption: [],
-) <мода>
-
-На @мода, на графике слева, $M_o = x_3$
+    На @мода, на графике слева, $M_o = x_3$
+  ],
+)
 
 Медианой СВ $X$ называется такое число $M_e$, обладающее следующим свойством $ P(X < M_e (X)) = P(X > M_e (X)) = 0.5 $
 
 #grid(
-  columns: (1fr, 1.5fr),
+  columns: (1fr, 2fr),
   column-gutter: 1em,
+  align: horizon,
   [
     #figure(
       image("source-figures/lect5-2.png"),
     )
   ],
   [
-    $display(integral_(-oo)^(M_e (X)) f(x) dd(x) = integral_(M_e (X))^(+oo) f(x) dd(x) = 0.5)$
+    $
+      integral_(-oo)^(M_e (X)) f(x) dd(x) = integral_(M_e (X))^(+oo) f(x) dd(x) = 0.5
+    $
   ],
 )
 
@@ -843,7 +856,7 @@ $P(3 <= X <= 6) = ...$
 #v(1em)
 
 #grid(
-  columns: (1.5fr, 1fr),
+  columns: (2fr, 1fr),
   column-gutter: 1em,
   [
     Для НСВ $X$ задаются параметры $a$, $b$, являющиеся границами отрезка $[a, b]$
@@ -915,14 +928,12 @@ epsilon(X) = -1.2$
       f(x) = cases(
         lambda e^(-lambda x)\, &x >= 0,
         0\, &x < 0,
-      ) \
-      F(x) = cases(
+      ) \, space F(x) = cases(
         1 - e^(-lambda x)\, &x >= 0,
         0\, &x < 0
       )
     ) \
-    M_o (X) = 0 \
-    M_e (X) = (ln 2)/(lambda) \
+    M_o (X) = 0 \, space M_e (X) = (ln 2)/(lambda) \
     M(X) = 1/(lambda) \
     D(X) = 1/(lambda^2) \
     sigma(X) = 1/(lambda) \
@@ -1112,8 +1123,9 @@ $
 $F(x, y) = integral_(-oo)^x integral_(-oo)^y f(t, l) dd(t) dd(l)$
 
 #grid(
-  columns: (3fr, 1fr),
+  columns: (4fr, 1fr),
   column-gutter: 1em,
+  align: horizon,
   [
     + $f(x, y) >= 0$
 
@@ -1477,7 +1489,10 @@ $display(
 $display(
   f(x, y) = 1/(2pi sigma(X) sigma(Y)) exp(-1/2 dot ((x - M(X))^2/(sigma^2(X)) + (y - M(Y))^2/(sigma^2(Y)))) = 1/(sigma(X) sqrt(2pi)) e^(-(x - M(X))^2/(2sigma^2(X))) times \ times 1/(sigma(Y) sqrt(2pi)) e^(-(y - M(Y))^2/(2sigma^2(Y))) = f_1(x) f_2(y) \
   f(x\/y) = 1/(sigma(X) sqrt(1 - r^2(X, Y)) sqrt(2pi)) exp(-1/(2(1 - r^2(X, Y))) ((x - M(X))/(sigma(X)) - r(X, Y) (y - M(Y))/(sigma(Y)))^2) = \ = 1/(sqrt(2pi) sigma(X\/y)) e^(-(x - M(X\/y))^2/(2sigma^2(X\/y))) \
-  f(y\/x) = 1/(sigma(Y) sqrt(1 - r^2(X, Y)) sqrt(2pi)) exp(-1/(2(1 - r^2(X, Y))) ((y - M(Y))/(sigma(Y)) - r(X, Y) (x - M(X))/(sigma(X)))^2) = \ = 1/(sqrt(2pi) sigma(Y\/x)) e^(-(y - M(Y\/x))^2/(2sigma^2(Y\/x))) \
+  f(y\/x) = 1/(sigma(Y) sqrt(1 - r^2(X, Y)) sqrt(2pi)) exp(-1/(2(1 - r^2(X, Y))) ((y - M(Y))/(sigma(Y)) - r(X, Y) (x - M(X))/(sigma(X)))^2) = \ = 1/(sqrt(2pi) sigma(Y\/x)) e^(-(y - M(Y\/x))^2/(2sigma^2(Y\/x)))
+)$
+
+$display(
   M(X\/y) equiv x = M(X) + r(X, Y) (sigma(X))/(sigma(Y)) (y - M(Y)) \
   M(X\/y) equiv y = M(Y) + r(X, Y) (sigma(Y))/(sigma(X)) (x - M(X)) \
   D(X\/y) = sigma^2(X) (1 - r^2(X, Y))\, space sigma(X\/y) = sigma(X) sqrt(1 - r^2(X, Y)) \

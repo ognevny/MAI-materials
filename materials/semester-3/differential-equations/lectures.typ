@@ -1370,10 +1370,7 @@ $display(
   ) <=> cases(
     3C_1 = 3 => C_1 = 1,
     C_2 = -3,
-  )
-)$
-
-$display(
+  ) \
   cases(
     dot(x) = 4x - 3y,
     dot(y) = 3x + 4y,
@@ -1391,7 +1388,10 @@ $display(
   ) <=> cases(
     -i alpha - beta = 0,
     alpha - i beta = 0,
-  ) <=> alpha - i beta = 0 <=> alpha = i beta \
+  ) <=> alpha - i beta = 0 <=> alpha = i beta
+)$
+
+$display(
   cases(alpha = i, beta = 1)\, X = vec(i, 1) e^((4+3i)t) = vec(i, 1) e^(4t) dot e^(3i t) = vec(i, 1) e^(4t) (cos 3t + i sin 3t) = e^(4t) vec(i cos 3t + i^2 sin 3t, cos 3t + i sin 3t) = e^(4t) vec(-sin 3t, cos 3t) + \ + i e^(4t) vec(cos 3t, sin 3t) \
   X_"общ" = C_1"Re"X + C_2"Im"X = C_1 e^(4t) vec(-sin 3t, cos 3t) + C_2 e^(4t) vec(cos 3t, sin 3t)
 )$
@@ -1458,6 +1458,9 @@ $display(
     N + r = 1 + 1 = 2,
   ) \
   ov(y)_"част" = ov(Q)_2 (t) e^(0t) = vec(a_2 t^2 + a_1 t + a_0, b_2 t^2 + b_1 t + b_0) e^(0t) => ov(y)_"част" = vec(a_2 t^2 + a_1 t + a_0, b_2 t^2 + b_1 t + b_0) \
+)$
+
+$display(
   #circle(radius: 8pt)[2] cases(
     delim: #none,
     F(t) = ov(P)_n (t) e^(alpha t) cos beta t + ov(Q)_m (t) e^(alpha t) sin beta t,

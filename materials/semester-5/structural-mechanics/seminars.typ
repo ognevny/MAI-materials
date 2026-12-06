@@ -45,12 +45,15 @@
     $
       N_43 = P, space N_45 = 0, \
       N_63 = 0, space N_61 = N_65, \
-      N_53 cos 45degree + P/2 = 0 => N_53 = -P/2 dot sqrt(2) = -P/sqrt(2), \
-      -N_53 cos 45degree - N_65 = 0 => \ => N_65 = -N_53 cos 45degree = P/2 => N_61 = P/2 \
-      N_31 cos 45degree + N_53 cos 45degree = 0 => N_31 = -N_53 = P/sqrt(2)
+      N_53 cos 45degree + P/2 = 0 => N_53 = -P/2 dot sqrt(2) = -P/sqrt(2),
     $
   ],
 )
+
+$
+  -N_53 cos 45degree - N_65 = 0 => N_65 = -N_53 cos 45degree = P/2 => N_61 = P/2 \
+  N_31 cos 45degree + N_53 cos 45degree = 0 => N_31 = -N_53 = P/sqrt(2)
+$
 
 Альтернативно можно вырезать часть с узлами 1 и 2 и получить те же результаты.
 
@@ -109,7 +112,7 @@ $
 )
 
 #grid(
-  columns: (1fr, 1fr),
+  columns: (1fr, 1.5fr),
   column-gutter: 1em,
   [
     #figure(
@@ -135,7 +138,7 @@ $
 #v(1em)
 
 #figure(
-  image("source-figures/sem2-1.png"),
+  image("source-figures/sem2-1.png", width: 85%),
 )
 
 Для балки справа построена эпюра $sigma$

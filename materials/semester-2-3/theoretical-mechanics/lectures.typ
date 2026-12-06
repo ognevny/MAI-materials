@@ -797,7 +797,7 @@ $ ov(M)_C^(Phi) = -dv(ov(K)'_C, t) $
 #v(1em)
 
 #grid(
-  columns: (1fr, 2fr),
+  columns: (1fr, 2.5fr),
   column-gutter: 1em,
   [
     #figure(
@@ -1011,7 +1011,7 @@ $dot(q)_i = dv(q_i, t)$
 Числом степеней свободы МС называется число независимых вариаций обобщенных координат. В голономных системах число степеней свободы совпадает с числом обобщенных координат. Голономные МС называется МС, на которые наложены только голономные связи.
 
 $
-  ddd(A) = sum_j (ov(F)_j, ddd(ov(r)_j)) = sum_j (ov(F)_j, sum_(i=1)^n pdv(ov(r)_j, q_i) ddd(q_i)) = sum_j sum_(i=1)^n (ov(F)_j, pdv(ov(r)_j, q_i)) ddd(q_i) = sum_(i=1)^n sum_j (ov(F)_j, pdv(ov(r)_j, q_i)) ddd(q_i) = sum_(i=1)^n ddd(q_i) sum_j (ov(F)_j, pdv(ov(r)_j, q_i))
+  ddd(A) = sum_j (ov(F)_j, ddd(ov(r)_j)) = sum_j (ov(F)_j, sum_(i=1)^n pdv(ov(r)_j, q_i) ddd(q_i)) = sum_j sum_(i=1)^n (ov(F)_j, pdv(ov(r)_j, q_i)) ddd(q_i) = sum_(i=1)^n sum_j (ov(F)_j, pdv(ov(r)_j, q_i)) ddd(q_i) = \ = sum_(i=1)^n ddd(q_i) sum_j (ov(F)_j, pdv(ov(r)_j, q_i))
 $
 
 === Обобщенные силы

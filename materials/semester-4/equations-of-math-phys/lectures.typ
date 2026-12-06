@@ -1672,11 +1672,11 @@ $]]
 
 $display(
   triangle.r phi(alpha) = J[y(x) + alpha ddd(y)] = integral_(x_0)^(x_1) F(x, y + alpha ddd(y), y' + alpha ddd(y')) dd(x) \
-  phi'_alpha = pdv(, alpha) J[y(x) + alpha ddd(y)] = integral_(x_0)^(x_1) F_y [(x, y + alpha ddd(y), y' + alpha ddd(y')) dot ddd(y) + F_y' (x, y + alpha ddd(y), y' + alpha ddd(y')) dot ddd(y')] dd(x) \
-  phi'_alpha (0) = integral_(x_0)^(x_1) [F_y (x, y, y') ddd(y) + F_y (x, y, y') ddd(y')] dd(x)
+  phi'_alpha = pdv(, alpha) J[y(x) + alpha ddd(y)] = integral_(x_0)^(x_1) F_y [(x, y + alpha ddd(y), y' + alpha ddd(y')) dot ddd(y) + F_y' (x, y + alpha ddd(y), y' + alpha ddd(y')) dot ddd(y')] dd(x)
 )$
 
 $display(
+  phi'_alpha (0) = integral_(x_0)^(x_1) [F_y (x, y, y') ddd(y) + F_y (x, y, y') ddd(y')] dd(x) \
   "Так как" ddd(J[y(x)]) = 0\, "то" \
   integral_(x_0)^(x_1) [F_y (x, y, y') ddd(y) + F_y' (x, y, y') ddd(y')] dd(x) = 0 \
   integral_(x_0)^(x_1) underbrace(F_y', u) underbrace(ddd(y') dd(x), dd(v)) = evaluated(F_y' ddd(y))_(x_0)^(x_1) - integral_(x_0)^(x_1) dv(, x) F_y' ddd(y) dd(x) = 0 - integral_(x_0)^(x_1) dv(, x) F_y' ddd(y) dd(x) \
@@ -1782,10 +1782,7 @@ $display(
   F_y' = 2y - 2y' quad F_y = 18y + 2y' \
   F_(y' y') = -2 quad F_(y y') = 2 \
   F_(y' x) = 0 quad F_(y y) = 18 \
-  y'' dot (-2) + y' dot 2 + 0 - (18y + 2y') = 0 <=> -2y'' - 18y = 0 <=> k^2 + 9 = 0 <=> k_(1,2) = +-3i
-)$
-
-$display(
+  y'' dot (-2) + y' dot 2 + 0 - (18y + 2y') = 0 <=> -2y'' - 18y = 0 <=> k^2 + 9 = 0 <=> k_(1,2) = +-3i \
   y = C_1 cos 3x + C_2 sin 3x \
   cases(
     C_1 cos 3 dot 0 + C_2 sin 3 dot 0 = 1,
@@ -1794,7 +1791,10 @@ $display(
     C_1 = 1,
     C_2 = 0,
   ) \
-  tilde(y) = cos 3x \
+  tilde(y) = cos 3x
+)$
+
+$display(
   (18 - dv(, x) 2) u - dv(, x) (-2u') = 0 \
   18u + 2u'' = 0 <=> u'' + 9u = 0 <=> u = C_1 cos 3x + C_2 sin 3x \
   u(0) = 0 \
@@ -1916,14 +1916,10 @@ $
 
 $display(
   F_y = -2y'^3 quad F_y' = 4x y'^3 - 6y y'^2 quad F_(y y') = -6y'^2 \
-  F_(y' x) = 4y'^3 quad F_(y' y') = 12x y'^2 - 12y y'
-)$
-
-$display(
+  F_(y' x) = 4y'^3 quad F_(y' y') = 12x y'^2 - 12y y' \
   y'' dot (12 x y'^2 - 12y y') + y' (-6y'^2) + 4y'^3 + 2y'^3 = 0 \
   12x dot y'^2 dot y'' - 12y dot y' dot y'' = 0 \
-  y'' y' (x y' - y) = 0 \
-  tilde(y) = x - 1
+  y'' y' (x y' - y) = 0 => tilde(y) = x - 1
 )$
 
 $display(F_(y' y') = evaluated(12y' (x y' - y))_(y'=1) = evaluated(12(x - y))_(y=x-1) = 12 > 0)$ -- слабый минимум, поскольку только на самой экстремали сохраняется знак (есть зависимость $F_(y' y')$ от $y'$)
