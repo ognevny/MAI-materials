@@ -27,6 +27,27 @@ jobs:
         with:
           typst-version: ^0.15.0
 
+      - name: "Установка ImageMagick для конвертации"
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get -qq install -y --no-install-recommends imagemagick
+
+      # использование JPEG на данный момент способно уменьшить размер конспектов с кучей картинок
+      # жду пока https://github.com/typst/typst/pull/8898 примут в Typst
+      - name: "Используем JPEG картинки"
+        run: |
+          find materials -type f -iname '*.png' -print0 |
+            while IFS= read -r -d '' file; do
+              convert "$file" "${file%.*}.jpg"
+            done
+
+          find materials -type f -iname '*.typ' -print0 |
+            while IFS= read -r -d '' file; do
+              sed -i 's|\.png|.jpg|gI' $file
+            done
+
       - name: "Сборка PDF файлов"
         run: |
           mkdir -p build
