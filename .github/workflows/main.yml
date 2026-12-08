@@ -27,6 +27,13 @@ jobs:
         with:
           typst-version: ^0.15.0
 
+      - name: "Установка qpdf"
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get -qq install -y --no-install-recommends qpdf
+
       - name: "Сборка PDF файлов"
         run: |
           mkdir -p build
@@ -89,66 +96,50 @@ jobs:
             [numerical_methods]='Numerical-methods'
           )
 
-          set -x
+          compile_group() {
+            local semester=$1
+            local kind=$2
+            local map_name
 
-          for subject in "${!sources_1[@]}"; do
-            typst compile \
-              "materials/semester-1/${subject//_/-}/lectures.typ" \
-              "build/Lectures_of_${sources_1[$subject]}.pdf"
-          done
+            case "$kind" in
+              lectures) map_name="sources_${semester//-/_}" ;;
+              seminars) map_name="seminars_${semester//-/_}" ;;
+              *) printf 'Неизвестный тип: %s\n' "$kind" >&2; return 2 ;;
+            esac
 
-          for subject in "${!sources_1_2[@]}"; do
-            typst compile \
-              "materials/semester-1-2/${subject//_/-}/lectures.typ" \
-              "build/Lectures_of_${sources_1_2[$subject]}.pdf"
-          done
+            local -n subjects=$map_name
 
-          for subject in "${!sources_2_3[@]}"; do
-            typst compile \
-              "materials/semester-2-3/${subject//_/-}/lectures.typ" \
-              "build/Lectures_of_${sources_2_3[$subject]}.pdf"
-          done
+            for subject in "${!subjects[@]}"; do
+              set -x
+              typst compile \
+                "materials/semester-${semester}/${subject//_/-}/${kind}.typ" \
+                "build/${kind^}_of_${subjects[$subject]}.pdf"
+              { set +x; } 2>/dev/null
+            done
+          }
 
-          for subject in "${!sources_3[@]}"; do
-            typst compile \
-              "materials/semester-3/${subject//_/-}/lectures.typ" \
-              "build/Lectures_of_${sources_3[$subject]}.pdf"
-          done
+          compile_group 1 lectures
+          compile_group 1-2 lectures
+          compile_group 2-3 lectures
+          compile_group 3 lectures
+          compile_group 3-4 lectures
+          compile_group 4 lectures
+          compile_group 5 lectures
 
-          for subject in "${!sources_3_4[@]}"; do
-            typst compile \
-              "materials/semester-3-4/${subject//_/-}/lectures.typ" \
-              "build/Lectures_of_${sources_3_4[$subject]}.pdf"
-          done
+          compile_group 3-4 seminars
+          compile_group 4 seminars
+          compile_group 5 seminars
 
-          for subject in "${!sources_4[@]}"; do
-            typst compile \
-              "materials/semester-4/${subject//_/-}/lectures.typ" \
-              "build/Lectures_of_${sources_4[$subject]}.pdf"
-          done
-
-          for subject in "${!sources_5[@]}"; do
-            typst compile \
-              "materials/semester-5/${subject//_/-}/lectures.typ" \
-              "build/Lectures_of_${sources_5[$subject]}.pdf"
-          done
-
-          for subject in "${!seminars_3_4[@]}"; do
-            typst compile \
-              "materials/semester-3-4/${subject//_/-}/seminars.typ" \
-              "build/Seminars_of_${seminars_3_4[$subject]}.pdf"
-          done
-
-          for subject in "${!seminars_4[@]}"; do
-            typst compile \
-              "materials/semester-4/${subject//_/-}/seminars.typ" \
-              "build/Seminars_of_${seminars_4[$subject]}.pdf"
-          done
-
-          for subject in "${!seminars_5[@]}"; do
-            typst compile \
-              "materials/semester-5/${subject//_/-}/seminars.typ" \
-              "build/Seminars_of_${seminars_5[$subject]}.pdf"
+          cd build
+          for pdf in *.pdf; do
+            set -x
+            tmp=$(mktemp)
+            qpdf --object-streams=generate \
+                 --recompress-flate \
+                 --compression-level=9 \
+                 "$pdf" "$tmp.pdf" &&
+            mv "$tmp.pdf" "$pdf"
+            { set +x; } 2>/dev/null
           done
 
       - name: "Выкладывание PDF"
