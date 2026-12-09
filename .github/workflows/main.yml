@@ -23,16 +23,15 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: typst-community/setup-typst@fbac17edf51dfb2f55acc53e0519c58fc4c9f597 # v5.3.3
-        with:
-          typst-version: ^0.15.0
+      # - uses: typst-community/setup-typst@fbac17edf51dfb2f55acc53e0519c58fc4c9f597 # v5.3.3
+      #   with:
+      #     typst-version: ^0.15.0
 
-      - name: "Установка qpdf"
-        env:
-          DEBIAN_FRONTEND: noninteractive
+      - name: "Установка своей сборки Typst"
         run: |
-          sudo apt-get -qq update
-          sudo apt-get -qq install -y --no-install-recommends qpdf
+          wget -nv https://github.com/ognevny/andylizi-typst/releases/download/0.16.0dev%2Bgh-8898/typst-x86_64-unknown-linux-musl.tar.xz
+          tar -xvf typst-x86_64-unknown-linux-musl.tar.xz
+          echo "PATH=$PWD/typst-x86_64-unknown-linux-musl:$PATH" >> "$GITHUB_ENV"
 
       - name: "Сборка PDF файлов"
         run: |
@@ -129,18 +128,6 @@ jobs:
           compile_group 3-4 seminars
           compile_group 4 seminars
           compile_group 5 seminars
-
-          cd build
-          for pdf in *.pdf; do
-            set -x
-            tmp=$(mktemp)
-            qpdf --object-streams=generate \
-                 --recompress-flate \
-                 --compression-level=9 \
-                 "$pdf" "$tmp.pdf" &&
-            mv "$tmp.pdf" "$pdf"
-            { set +x; } 2>/dev/null
-          done
 
       - name: "Выкладывание PDF"
         if: ${{ !cancelled() }}
