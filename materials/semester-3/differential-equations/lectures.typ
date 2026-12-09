@@ -75,7 +75,7 @@ $y = -1; y' = 0 => "ДУ": 0 = sqrt(1 - (-1)^2) equiv 0 => y = -1$ -- решен
 #v(1em)
 
 #grid(
-  columns: (1.5fr, 1fr),
+  columns: (2fr, 1fr),
   column-gutter: 1em,
   [
     $y'(x_0) - tg(alpha) = K_"кас" \
@@ -419,13 +419,17 @@ $ y' + p(x)y = q(x) y^alpha, $ где $alpha$ -- действительное ч
 
 #v(1em)
 
-$y' + 1/x y = -x y^2 \
-underparen(u' v + u v', y') + 1/x underparen(u v, y) = -x underparen((u v), y)^2 \
+$
+  y' + 1/x y = -x y^2
+$
+
+$underparen(u' v + u v', y') + 1/x underparen(u v, y) = -x underparen((u v), y)^2 \
 u' v + u(v' + 1/x v) = -x u^2 v^2 \
 v' + 1/x v = 0 \
 dv(v, x) = -1/x v \
-integral dd(v)/v = integral -dd(x)/x \
-ln abs(v) = -(ln abs(x) + ln abs(c)) \
+integral dd(v)/v = integral -dd(x)/x$
+
+$ln abs(v) = -(ln abs(x) + ln abs(c)) \
 ln abs(v) = ln abs(c/x) \
 v = +- c/x \
 v = tilde(C)/x; v_0 = 1/x \
@@ -720,8 +724,11 @@ $ y'' + p_1(x) y' + p_2(x) y = f(x), $ где $p_1(x)$, $p_2(x)$ и $f(x)$ -- н
 
 #v(1em)
 
-$y'' + p_1(x) y' + p_2(x) y = 0 \
-y'' = underbrace(-p_1(x) y' - p_2(x) y, f(x, y, y')) \
+$
+  y'' + p_1(x) y' + p_2(x) y = 0
+$
+
+$y'' = underbrace(-p_1(x) y' - p_2(x) y, f(x, y, y')) \
 pdv(f, y) = -p_2(x); pdv(f, y') = -p_1(x)$
 
 === Теорема Коши
@@ -1388,15 +1395,12 @@ $display(
   ) <=> cases(
     -i alpha - beta = 0,
     alpha - i beta = 0,
-  ) <=> alpha - i beta = 0 <=> alpha = i beta
+  ) <=> alpha - i beta = 0 <=> alpha = i beta \
+  cases(alpha = i, beta = 1)\, X = vec(i, 1) e^((4+3i)t) = vec(i, 1) e^(4t) dot e^(3i t) = vec(i, 1) e^(4t) (cos 3t + i sin 3t) = e^(4t) vec(i cos 3t + i^2 sin 3t, cos 3t + i sin 3t) = e^(4t) vec(-sin 3t, cos 3t) + \ + i e^(4t) vec(cos 3t, sin 3t)
 )$
 
 $display(
-  cases(alpha = i, beta = 1)\, X = vec(i, 1) e^((4+3i)t) = vec(i, 1) e^(4t) dot e^(3i t) = vec(i, 1) e^(4t) (cos 3t + i sin 3t) = e^(4t) vec(i cos 3t + i^2 sin 3t, cos 3t + i sin 3t) = e^(4t) vec(-sin 3t, cos 3t) + \ + i e^(4t) vec(cos 3t, sin 3t) \
-  X_"общ" = C_1"Re"X + C_2"Im"X = C_1 e^(4t) vec(-sin 3t, cos 3t) + C_2 e^(4t) vec(cos 3t, sin 3t)
-)$
-
-$display(
+  X_"общ" = C_1"Re"X + C_2"Im"X = C_1 e^(4t) vec(-sin 3t, cos 3t) + C_2 e^(4t) vec(cos 3t, sin 3t) \
   cases(
     dot(x) = -3x - y => y = -dot(x) - 3x #circle(radius: 8pt)[
       #set align(center + horizon)
@@ -1458,9 +1462,6 @@ $display(
     N + r = 1 + 1 = 2,
   ) \
   ov(y)_"част" = ov(Q)_2 (t) e^(0t) = vec(a_2 t^2 + a_1 t + a_0, b_2 t^2 + b_1 t + b_0) e^(0t) => ov(y)_"част" = vec(a_2 t^2 + a_1 t + a_0, b_2 t^2 + b_1 t + b_0) \
-)$
-
-$display(
   #circle(radius: 8pt)[2] cases(
     delim: #none,
     F(t) = ov(P)_n (t) e^(alpha t) cos beta t + ov(Q)_m (t) e^(alpha t) sin beta t,
@@ -1470,7 +1471,10 @@ $display(
     N = max(n, m),
     r space dash "кратность пары комплексных",
     "корней, совпадающих с" alpha +- i beta
-  ) \
+  )
+)$
+
+$display(
   cases(
     dot(x) = y + e^t cos 2t,
     dot(y) = -3x -4y + e^t sin 2t,
