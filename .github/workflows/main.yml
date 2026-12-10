@@ -27,6 +27,13 @@ jobs:
       #   with:
       #     typst-version: ^0.15.0
 
+      - name: "Установка qpdf"
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get -qq install -y --no-install-recommends qpdf
+
       - name: "Установка своей сборки Typst"
         run: |
           wget -nv https://github.com/ognevny/andylizi-typst/releases/download/0.16.0dev%2Bgh-8898/typst-x86_64-unknown-linux-musl.tar.xz
@@ -128,6 +135,21 @@ jobs:
           compile_group 3-4 seminars
           compile_group 4 seminars
           compile_group 5 seminars
+
+          cd build
+          for pdf in *.pdf; do
+            set -x
+            tmp=$(mktemp)
+            qpdf --compress-streams=y \
+                 --decode-level=generalized \
+                 --object-streams=generate \
+                 --recompress-flate \
+                 --compression-level=9 \
+                 --keep-inline-images \
+                 "$pdf" "$tmp.pdf" &&
+            mv "$tmp.pdf" "$pdf"
+            { set +x; } 2>/dev/null
+          done
 
       - name: "Выкладывание PDF"
         if: ${{ !cancelled() }}
