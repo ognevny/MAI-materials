@@ -67,7 +67,7 @@
   }
 
   let __integral_types = ([#math.integral], [#math.integral.double], [#math.integral.triple], [#math.integral.cont])
-  let __integral_style = (font: "New Computer Modern Math", stylistic-set: 2)
+  let __integral_style = (stylistic-set: 2)
 
   show math.integral: set text(..__integral_style)
   show math.integral.double: set text(..__integral_style)
