@@ -4,7 +4,9 @@
       "initialization_options": {
         "formatterMode": "typstyle",
         "formatterPrintWidth": 120,
+        "systemFonts": false,
         "preview": {
+          "refresh": "onSave",
           "background": {
             "enabled": true,
             "args": ["--data-plane-host=127.0.0.1:23625", "--invert-colors=never"],
@@ -14,9 +16,11 @@
         "lint": {
           "enabled": true,
         },
+        "projectResolution": "lockDatabase",
+        "semanticTokens": "disable",
       },
     },
   },
   "soft_wrap": "bounded",
-  "file_scan_exclusions": ["meta.typ"],
+  "file_scan_exclusions": ["materials/semester-*/*/meta.typ"],
 }

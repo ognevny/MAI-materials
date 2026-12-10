@@ -111,6 +111,7 @@ jobs:
             for subject in "${!subjects[@]}"; do
               set -x
               typst compile \
+                --ignore-system-fonts \
                 "materials/semester-${semester}/${subject//_/-}/${kind}.typ" \
                 "build/${kind^}_of_${subjects[$subject]}.pdf"
               { set +x; } 2>/dev/null
