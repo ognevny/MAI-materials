@@ -1602,26 +1602,22 @@ $
 
 Из этого получается $sigma_(z z) approx 0$, возникает плосконапряженное состояние
 $
-  & epsilon_(x x) = 1/E sigma_(x x) - nu/E sigma_(y y) \
-  & epsilon_(y y) = 1/E sigma_(y y) - nu/E sigma_(x x) => sigma_(y y) = E epsilon_(y y) + nu sigma_(x x) \
-  & epsilon_(x x) = 1/E sigma_(x x) - nu/E (E epsilon_(y y) + nu sigma_(x x)) = 1/E sigma_(x x) - nu epsilon_(y y) - nu^2/E sigma_(x x) \
-  & epsilon_(x x) = sigma_(x x) (1/E - nu^2/E) - nu epsilon_(y y) \
-  & sigma_(x x) (1 - nu^2)/E = epsilon_(x x) + nu epsilon_(y y) => sigma_(x x) = (epsilon_(x x) + nu epsilon_(y y)) dot E/(1 - nu^2)
+  & epsilon_(x x) = 1/E sigma_(x x) - nu/E sigma_(y y), space epsilon_(y y) = 1/E sigma_(y y) - nu/E sigma_(x x) => sigma_(y y) = E epsilon_(y y) + nu sigma_(x x) \
+  & epsilon_(x x) = 1/E sigma_(x x) - nu/E (E epsilon_(y y) + nu sigma_(x x)) = 1/E sigma_(x x) - nu epsilon_(y y) - nu^2/E sigma_(x x) = sigma_(x x) (1/E - nu^2/E) - nu epsilon_(y y)
+$
+
+$
+  sigma_(x x) (1 - nu^2)/E = epsilon_(x x) + nu epsilon_(y y) => sigma_(x x) = (epsilon_(x x) + nu epsilon_(y y)) dot E/(1 - nu^2)
 $
 
 Итого получим закон Гука для плоскодеформированного состояния
 $
-  sigma_(x x) = E/(1 - nu^2) (epsilon_(x x) + nu epsilon_(y y)) \
-  sigma_(x x) = E/(1 - nu^2) (epsilon_(y y) + nu epsilon_(x x)) \
-  sigma_(x y) = G gamma_(x y) = E/(2(1 + nu)) gamma_(x y)
+  sigma_(x x) = E/(1 - nu^2) (epsilon_(x x) + nu epsilon_(y y)), space sigma_(x x) = E/(1 - nu^2) (epsilon_(y y) + nu epsilon_(x x)), space sigma_(x y) = G gamma_(x y) = E/(2(1 + nu)) gamma_(x y)
 $
 Подставив сюда значения из формул выше
 $
-  sigma_(x x) = -(E z)/(1 - nu^2) (pdv(w, x, 2) + nu pdv(w, y, 2)) \
-  sigma_(y y) = -(E z)/(1 - nu^2) (pdv(w, y, 2) + nu pdv(w, x, 2)) \
-  sigma_(x y) = -(E z)/(1 + nu) pdv(w, x, y) \
-  sigma_(x z) = G gamma_(x z) \
-  sigma_(y z) = G gamma_(y z)
+  sigma_(x x) = -(E z)/(1 - nu^2) (pdv(w, x, 2) + nu pdv(w, y, 2)), space sigma_(y y) = -(E z)/(1 - nu^2) (pdv(w, y, 2) + nu pdv(w, x, 2)), \
+  sigma_(x y) = -(E z)/(1 + nu) pdv(w, x, y), space sigma_(x z) = G gamma_(x z), space sigma_(y z) = G gamma_(y z)
 $
 
 #grid(
@@ -1658,8 +1654,7 @@ $
 
 Погонный изгибающий момент
 $
-  M_x = integral_(-h/2)^(h/2) sigma_(x x) z dd(z) \
-  M_y = integral_(-h/2)^(h/2) sigma_(y y) z dd(z)
+  M_x = integral_(-h/2)^(h/2) sigma_(x x) z dd(z), space M_y = integral_(-h/2)^(h/2) sigma_(y y) z dd(z)
 $
 
 Погонный сдвигающий момент
@@ -1669,8 +1664,7 @@ $
 
 Погонные перерезывающие силы
 $
-  Q_x = integral_(-h/2)^(h/2) sigma_(x z) dd(z) \
-  Q_y = integral_(-h/2)^(h/2) sigma_(y z) dd(z)
+  Q_x = integral_(-h/2)^(h/2) sigma_(x z) dd(z), space Q_y = integral_(-h/2)^(h/2) sigma_(y z) dd(z)
 $
 
 Подставим напряжение в $N_x$
@@ -1729,13 +1723,14 @@ $
     $
       sum z: (Q_x + pdv(Q_x, x) dd(x)) dd(y) - Q_x dd(y) + \ + (Q_y + pdv(Q_y, y) dd(y)) dd(x) - Q_y dd(x) + P dd(x, y) = 0, \
       pdv(Q_x, x) + pdv(Q_y, y) + p = 0, \
-      sum M_"I I": (M_x + pdv(M_x, x) dd(x)) dd(y) - M_x dd(y) + \ + (M_(x y) + pdv(M_(x y), y) dd(y)) dd(x) - M_(x y) dd(x) - \ - (Q_x + pdv(Q_x, x) dd(x)) dd(y) dd(x)/2 - Q_x dd(y) dd(x)/2 = 0,
     $
 
+    Сумма моментов относительно оси II
   ],
 )
 
 $
+  (M_x + pdv(M_x, x) dd(x)) dd(y) - M_x dd(y) + (M_(x y) + pdv(M_(x y), y) dd(y)) dd(x) - M_(x y) dd(x) - (Q_x + pdv(Q_x, x) dd(x)) dd(y) dd(x)/2 - Q_x dd(y) dd(x)/2 = 0, \
   Q_x = pdv(M_x, x) + pdv(M_(x y), y) = -D pdv(, x) (pdv(w, x, 2) + mu pdv(w, x, y)) - D (1 - mu) (pdv(w, x, y)) = -D pdv(, x) (pdv(w, x, 2) + pdv(w, y, 2)) = -D pdv(, x) laplace w, \
   Q_y = pdv(M_y, y) + pdv(M_(x y), x) = -D pdv(, y) laplace w,
 $
@@ -1749,7 +1744,7 @@ $
 
 Могут использоваться следующие граничные условия
 + #grid(
-    columns: (3fr, 1fr),
+    columns: (4.5fr, 1fr),
     column-gutter: 1em,
     [
       Жесткая заделка
@@ -1763,7 +1758,7 @@ $
     ],
   )
 + #grid(
-    columns: (3fr, 1fr),
+    columns: (4.5fr, 1fr),
     column-gutter: 1em,
     [
       Шарнирная опора
@@ -1779,7 +1774,7 @@ $
     ],
   )
 + #grid(
-    columns: (3fr, 1fr),
+    columns: (4.5fr, 1fr),
     column-gutter: 1em,
     [
       Свободный край (на рисунке $x = a$)
@@ -1787,7 +1782,7 @@ $
       $M_x, M_(x y), Q_x = 0$
 
       #grid(
-        columns: (1.5fr, 1fr),
+        columns: (1fr, 1.5fr),
         column-gutter: 1em,
         [
           #figure(
@@ -1799,10 +1794,10 @@ $
           $
             Q^* = Q_x + pdv(M_(x y), y)
           $
+
+          Тогда условия можно записать как $M_x = 0$, $Q^* = 0$
         ],
       )
-
-      Тогда условия можно записать как $M_x = 0$, $Q^* = 0$
     ],
     [
       #figure(
@@ -1822,8 +1817,7 @@ $
 
 Аналогично
 $
-  sigma_(y y) = (12M_y)/h^3 z \
-  sigma_(x y) = (12M_(x y))/h^3 z
+  sigma_(y y) = (12M_y)/h^3 z, space sigma_(x y) = (12M_(x y))/h^3 z
 $
 
 Имеем
@@ -1925,3 +1919,97 @@ $
 $
   w(x, y) = (16p a^4)/(pi^6 D) sum_(m=1,3,...)^oo sum_(n=1,3,...)^oo (sin (m pi x)/a sin (m pi y)/b)/(m n (m^2 + gamma^2 n^2)^2)
 $
+
+= Безмоментная теория оболочек вращения
+
+#v(1em)
+
+#grid(
+  columns: (2fr, 1fr),
+  column-gutter: 1em,
+  [
+    Оболочка -- тело, образованное двумя поверхностями, расстояние между которыми значительно меньше двух других характерных размеров. Срединная поверхность -- поверхность, расположенная посередине между образующими поверхностями. Оболочка вращения -- оболочка, образованная путем вращения кривой относительно оси на $360degree$. Ось называется образующей, I -- меридиан, II -- параллель.
+
+    Выберем точку, близкую к точке M. $R_1 = O_1 M$ -- первый главный радиус кривизны, $R_2 = O_2 M$ -- второй главный радиус кривизны.
+
+    Соотношения между параметрами
+    $
+      r = R_2 sin theta \
+      dd(S_1) = R_1 dd(theta)
+    $
+
+    Пусть угол $dd(psi) = M_2 O_2 M$
+    $
+      dd(S_2) = R_2 dd(psi) \
+      dd(r) = dd(S_1) cos theta
+    $
+
+    В безмоментной теории предполагается, что напряжения по толщине постоянны.
+
+    #grid(
+      columns: (1.5fr, 1fr),
+      column-gutter: 1em,
+      [
+        #figure(
+          image("source-figures/lect13-4.png"),
+        )
+      ],
+      [
+        Введем погонные нагрузки
+        $
+          N_1 = sigma_11 S \
+          N_2 = sigma_22 delta
+        $
+      ],
+    )
+  ],
+  [
+    #figure(
+      (
+        image("source-figures/lect13-1.png"),
+        image("source-figures/lect13-2.png"),
+        image("source-figures/lect13-3.png", width: 50%),
+      ).join(),
+    )
+  ],
+)
+
+#grid(
+  columns: (1.5fr, 1fr),
+  column-gutter: 1em,
+  [
+    #figure(
+      image("source-figures/lect13-5.png"),
+    )
+  ],
+  [
+    Запишем равновесие сил на нормали
+    $
+      & -N_1 dd(S) dd(theta)/2 - [N_1 dd(S_2) + dif(N_1 dd(S_2)) dd(theta)/2 - \
+      & - 2N_2 dd(S_1)] dd(psi)/2 + P_n dd(S_1, S_2) = 0 \
+      & -N_1/R_1 dd(S_1, S_2) - N_2/R_2 dd(S_1, S_2) + P_n dd(S_1, S_2) = 0 \
+      & -N_1 dd(S_2, theta) - N_2 dd(S_1, psi) + P_t dd(S_1, S_2) = 0
+    $
+    Уравнение Лапласа
+    $
+      N_1/R_1 + N_2/R_2 = P_n
+    $
+  ],
+)
+
+#grid(
+  columns: (1fr, 1.5fr),
+  column-gutter: 1em,
+  align: horizon,
+  [
+    #figure(
+      image("source-figures/lect13-6.png"),
+    )
+  ],
+  [
+    $
+      N_1 sin theta 2pi R = Phi,
+    $
+    где $Phi$ -- результирующая внешних сил, действующих на отсеченную часть.
+  ],
+)

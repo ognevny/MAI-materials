@@ -67,12 +67,8 @@
   }
 
   let __integral_types = ([#math.integral], [#math.integral.double], [#math.integral.triple], [#math.integral.cont])
-  let __integral_style = (stylistic-set: 2)
 
-  show math.integral: set text(..__integral_style)
-  show math.integral.double: set text(..__integral_style)
-  show math.integral.triple: set text(..__integral_style)
-  show math.integral.cont: set text(..__integral_style)
+  show math.equation: set text(stylistic-set: 2)
 
   show math.attach: it => {
     if it.base in __integral_types {

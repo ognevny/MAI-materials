@@ -1,4 +1,4 @@
-#import "meta.typ": Ddd, conf
+#import "meta.typ": Ddd, conf, const
 #import "@preview/physica:0.9.8": dd, dv, pdv
 
 #show: conf.with(
@@ -254,5 +254,183 @@ $
     $
       sigma_"ср" = P/((pi d^2)/4)
     $
+  ],
+)
+
+= Кручение
+
+#v(1em)
+
+#grid(
+  columns: (1fr, 2fr),
+  column-gutter: 1em,
+  [
+    #figure(
+      image("source-figures/sem3-1.png"),
+    )
+  ],
+  [
+    $
+      I_p = I_(x x) + I_(y y) \
+      tau = M_"кр"/I_p rho
+    $
+
+    Рассмотрим некое тонкостенное замкнутое сечение. Для таких сечений считаем $tau = const$, но в случае различных толщин в сечении можно использовать поток касательных сил $q = tau t$, тогда его можно считать постоянным ($q = tau_1 t_1 = tau_2 t_2$).
+
+    На элементарной площадке
+    $
+      dd(F) = q dd(S) \
+      dd(M) = P q dd(S) \
+      M_"кр" = integral.cont dd(M) = 2A q
+    $
+
+    Формула Бредта (Бредта-Бато)
+    $
+      q = M_"кр"/(2A)
+    $
+    Её можно использовать для расчета любых замкнутых тонкостенных сечений.
+  ],
+)
+
+#grid(
+  columns: (1.5fr, 1fr),
+  column-gutter: 1em,
+  [
+    В случае многозамкнутого контура разделяем контур на простые, и затем считаем
+    $
+      M_"кр" = sum 2A_R q_R
+    $
+    Остальные $N-1$ недостающих уравнений возьмем из формулы
+    $
+      dv(theta, z) = 1/(2A_R G) integral.cont q dd(S)/t
+    $
+
+    Предположим, что $dv(theta, z) = const$, то мы получили ещё $N$ уравнений, но за счет $dv(theta, z)$ мы имеет также и $N+1$ неизвестных.
+
+    В интеграле $integral.cont q dd(S)/t$ считаем постоянным $q$, введем $delta = integral.cont dd(s)/t = L/t$. Для контура $R$
+    $
+      dv(theta, z) & = 1/(2A_R G) [q_R delta_12 + delta_23 (q_R - q_(R-1)) + delta_34 q_R + delta_14 (q_R - q_(R+1))] = \
+      & = 1/(2A_R G) [q_R overbrace((delta_12 + delta_23 + delta_34 + delta_14), delta_R) - q_(R-1) delta_23 - q_(R+1) delta_14]
+    $
+  ],
+  [
+    #figure(
+      image("source-figures/sem3-2.png"),
+    )
+  ],
+)
+
+Если же $G$ разный, то можно ввести $G_"REF"$, тогда
+$
+  dv(theta, z) = 1/(2A_R G_"REF") integral.cont q dd(S)/(t G/G_"REF"),
+$
+введем $t^* = t dot G/G_"REF"$.
+
+Разберем на примере, $A_I$ = $258000 "мм"^2$, $A_"II"$ = $355000 "мм"^2$, $A_"III"$ = $161000 "мм"^2$
+
+#grid(
+  columns: 2,
+  column-gutter: 1em,
+  align: horizon,
+  [
+    #table(
+      columns: 5,
+      [Стенка], [Длина, мм], [Толщина $t$, мм], [$G$, $Н/"мм"^2$], [$t^*$],
+      [$12^o$], [1650], [1,22], [24200], [1,07],
+      [$12^"in"$], [508], [2,03], [27600], [2,03],
+      [13, 24], [775], [1,22], [24200], [1,07],
+      [34], [380], [1,63], [27600], [1,63],
+      [35, 46], [508], [0,92], [20700], [0,69],
+      [56], [254], [0,92], [20700], [0,69],
+    )
+  ],
+  [
+    Возьмем $G_"REF" = 27600$, в таблице рассчитаем $t^*$.
+  ],
+)
+
+Составим уравнения
+$
+  cases(
+    11300000 = 2A_I q_I + 2A_"II" q_"II" + 2A_"III" q_"III",
+    dv(theta, z) = 1/(2A_I G_"REF") [q_I (delta_(12^"in") + delta_(12^o)) - q_"II" delta_(12^"in")],
+    dv(theta, z) = 1/(2A_"II" G_"REF") [q_"II" (delta_(12^"in") + delta_24 + delta_34 + delta_13) - q_I delta_(12^"in") - delta_"III" delta_34],
+    dv(theta, z) = 1/(2A_"III" G_"REF") [q_"III" (delta_34 + delta_46 + delta_56 + delta_35) - q_"I" delta_34],
+  )
+$
+
+Решив эту систему, получим
+$
+  q_I = 7.1 Н/"мм", q_"II" = 8.9 Н/"мм", q_"III" = 4.2 Н/"мм"
+$
+
+#grid(
+  columns: (1fr, 2fr),
+  column-gutter: 1em,
+  [
+    #figure(
+      image("source-figures/sem3-3.png"),
+    )
+  ],
+  [
+    По формуле Журавского
+    $
+      tau = (Q S_x^"отс")/(I_(x x) b)
+    $
+    Запишем для $q$
+    $
+      q = Q/I_(x x) integral y t dd(S),
+    $
+    $integral_A y dd(A) = integral y t dd(S)$
+  ],
+)
+
+При этом в прямоугольнике имеем $y = 0 => S = H/2$, $y = H/2 => S = 0$, то есть $y = H/2 - S$
+$
+  q = (Q t)/I_(x x) integral_0^S (H/2 - S) dd(S) = (Q t)/I_(x x) [H/2 S - S^2/2], space q - q_0 = Q/I_(x x) integral_0^S y t dd(S)
+$
+
+Для "скобы" (на швеллер слабо похож)
+$
+  q_1 = 0, space q_12 - q_1 = (Q t)/I_(x x) integral_0^(S_1) H/2 dd(S) = (Q t)/I_(x x) H/2 S_1, \
+  q_2 = (Q t H)/(2I_(x x)) b, space q_23 - q_2 = (Q t)/I_(x x) integral_0^(S_2) (H/2 - S) dd(S) = (Q t)/I_(x x) [integral_0^(S_2) (H/2 - S) dd(S) + (H b)/2] = (Q t)/I_(x x) [H/2 S - S^2/2 + (H b)/2]
+$
+($y(S_2) = H/2 - S_2$)
+
+$e$ подобрана так, чтобы момент от силы $P$ уравновешивала поток $q$, и сама сила уравновешивала силу от потока, найдем его
+$
+  P e = 1/4 (Q t H^2 b^2)/(I_(x x)),
+$
+при этом $P = Q$, тогда
+$
+  e = (t H b)/(2I_(x x)) b dot 1/2 dot H
+$
+
+Точка, где приложения $P$, есть центр жесткости, он же центр изгиба, он же shear center.
+
+В данном случае
+$
+  I_(x x) = I_(x x)^23 + 2I_(x x)^21 = (t H^3)/12 + 2[(b t^3)/12 + b t H^2/4] = (1 dot 100^3)/12 + 2[(50 dot 1^3)/12 + 50 dot 1 dot 100^2/4] = 1000025/3 \
+  e = 1/4 dot (1 dot 100^2 dot 50^2)/(1000025/3) approx 18.75
+$
+
+Например, для уголка центр жесткости располагается непосредственно на вершине угла.
+
+#grid(
+  columns: (1fr, 1fr),
+  column-gutter: 1em,
+  [
+    В задачах могут встречаться наклонные участки. Выведем для них момент инерции
+    $
+      I_(x x) & = integral_A y^2 dd(A) = integral_(-L/2)^(L/2) S^2 sin^2 alpha t dd(S) = \
+              & = t sin^2 alpha dot 2integral_0^(L/2) S^2 dd(S) = (t L^3)/12 sin^2 alpha
+    $
+
+    В сложных сечениях с множеством наклонных участков можно считать поток относительно определенной точки, разделяя наклонные участки на вертикальные и горизонтальные составляющие.
+  ],
+  [
+    #figure(
+      image("source-figures/sem3-4.png"),
+    )
   ],
 )
