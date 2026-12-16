@@ -150,22 +150,22 @@ $
 
 Силы
 $
-  pdv(sigma_(x x), x) + pdv(sigma_(y x), y) + pdv(sigma_(z x), z) + X = 0 \
-  pdv(sigma_(x y), x) + pdv(sigma_(y y), y) + pdv(sigma_(z y), z) + Y = 0 \
-  pdv(sigma_(x z), x) + pdv(sigma_(y z), y) + pdv(sigma_(z z), z) + Z = 0 \
+  pdv(sigma_(x x), x) + pdv(sigma_(y x), y) + pdv(sigma_(z x), z) + X = 0; quad pdv(sigma_(x y), x) + pdv(sigma_(y y), y) + pdv(sigma_(z y), z) + Y = 0; quad pdv(sigma_(x z), x) + pdv(sigma_(y z), y) + pdv(sigma_(z z), z) + Z = 0 \
 $
 
 Моменты
 $
-  (sigma_(y x) + pdv(sigma_(y x), y) dd(y)) dd(x, z) dd(y)/2 + sigma_(y x) dd(x, z) dd(y)/2 - (sigma_(x y) + pdv(sigma_(x y), x) dd(x)) dd(z, y) dd(x)/2 - sigma_(x y) dd(z, y) dd(x)/2 = 0 \
-  "Убираем особо малые величины," 2sigma_(y x) - 2sigma_(x y) => sigma_(x y) = sigma_(y x)
+  (sigma_(y x) + pdv(sigma_(y x), y) dd(y)) dd(x, z) dd(y)/2 + sigma_(y x) dd(x, z) dd(y)/2 - (sigma_(x y) + pdv(sigma_(x y), x) dd(x)) dd(z, y) dd(x)/2 - sigma_(x y) dd(z, y) dd(x)/2 = 0
+$
+
+Убираем особо малые величины
+$
+  2sigma_(y x) - 2sigma_(x y) = 0 => sigma_(x y) = sigma_(y x)
 $
 
 Закон парности касательных напряжений
 $
-  sigma_(x y) = sigma_(y x) \
-  sigma_(x z) = sigma_(z x) \
-  sigma_(y z) = sigma_(z y)
+  sigma_(x y) = sigma_(y x); quad sigma_(x z) = sigma_(z x); quad sigma_(y z) = sigma_(z y)
 $
 
 
@@ -227,33 +227,32 @@ $
 
 #v(1em)
 
-#figure(
-  image("source-figures/lect3-1.png", width: 65%),
-)
-
-Вспомним задачу с цилиндром с внутренним давлением
-$
-  sigma_l = (pi R)/(2t), space sigma_R = (pi R)/t
-$
-Вырежем маленький элемент, который в виду размеров представим маленьким
-
 #grid(
-  columns: (2.5fr, 1fr),
+  columns: (1.5fr, 1fr),
   column-gutter: 1em,
   [
     #figure(
-      image("source-figures/lect3-2.png"),
+      (
+        image("source-figures/lect3-1.png"),
+        image("source-figures/lect3-2.png"),
+      ).join(),
     )
   ],
   [
+    Вспомним задачу с цилиндром с внутренним давлением
+    $
+      sigma_l = (pi R)/(2t), space sigma_R = (pi R)/t
+    $
+    Вырежем маленький элемент, который в виду размеров представим маленьким
+
     При вращении площадки на $45degree$ получим
     $
       tau_max = ((pi R)/t - (pi R)/(2t))/2 = (pi R)/(4t)
     $
+
+    В случае с сферической оболочкой круг Мора выражается в точку, касательные напряжения при повороте площадки не возникают.
   ],
 )
-
-В случае с сферической оболочкой круг Мора выражается в точку, касательные напряжения при повороте площадки не возникают.
 
 == Напряжения в произвольной площадке
 
@@ -276,9 +275,7 @@ $
 
 Граничные условия (приложено давление $p$)
 $
-  sigma_(x x) n_x + sigma_(x y) n_y + sigma_(x z) n_z = p_x \
-  sigma_(x y) n_x + sigma_(y y) n_y + sigma_(y z) n_z = p_y \
-  sigma_(x z) n_x + sigma_(y z) n_y + sigma_(z z) n_z = p_z \
+  sigma_(x x) n_x + sigma_(x y) n_y + sigma_(x z) n_z = p_x; quad sigma_(x y) n_x + sigma_(y y) n_y + sigma_(y z) n_z = p_y; quad sigma_(x z) n_x + sigma_(y z) n_y + sigma_(z z) n_z = p_z \
   [sigma_x] = vec(delim: "[", sigma_(x x), sigma_(x y), sigma_(x z)), space [sigma_y] = vec(delim: "[", sigma_(x y), sigma_(y y), sigma_(y z)), space [sigma_z] = vec(delim: "[", sigma_(x z), sigma_(x z), sigma_(z z)), space [p] = vec(delim: "[", p_x, p_y, p_z) \
   [sigma_x] n_x + [sigma_y] n_y + [sigma_z] n_z = [p]
 $
@@ -324,18 +321,12 @@ $
 
 Соотношения Коши
 $
-  & epsilon_(i j) = 1/2 (pdv(u_i, x_j) + pdv(u_j, x_i)) \
-  & epsilon_11 = 1/2 (pdv(u_1, x_1) + pdv(u_1, x_1)) = pdv(u_1, x_1) \
-  & epsilon_12 = 1/2 (pdv(u_1, x_2) + pdv(u_2, x_1))
+  epsilon_(i j) = 1/2 (pdv(u_i, x_j) + pdv(u_j, x_i)); quad epsilon_11 = 1/2 (pdv(u_1, x_1) + pdv(u_1, x_1)) = pdv(u_1, x_1); quad epsilon_12 = 1/2 (pdv(u_1, x_2) + pdv(u_2, x_1))
 $
 
 Тензор деформации
 $
-  mat(epsilon_(x x), gamma_(x y), gamma_(x z); gamma_(x y), epsilon_(y y), gamma_(y z); gamma_(x z), gamma_(y z), epsilon_(z z))
-$
-
-$
-  epsilon_(i j) = mat(pdv(u_x, x), 1/2 (pdv(u_x, y) + pdv(u_y, x)), 1/2 (pdv(u_x, z) + pdv(u_z, x)); 1/2 (pdv(u_y, x) + pdv(u_x, y)), pdv(u_y, y), 1/2 (pdv(u_y, z) + pdv(u_z, y)); 1/2 (pdv(u_x, z) + pdv(u_z, x)), 1/2 (pdv(u_z, y) + pdv(u_y, z)), pdv(u_z, z))
+  epsilon_(i j) = mat(epsilon_(x x), gamma_(x y), gamma_(x z); gamma_(x y), epsilon_(y y), gamma_(y z); gamma_(x z), gamma_(y z), epsilon_(z z)) = mat(pdv(u_x, x), 1/2 (pdv(u_x, y) + pdv(u_y, x)), 1/2 (pdv(u_x, z) + pdv(u_z, x)); 1/2 (pdv(u_y, x) + pdv(u_x, y)), pdv(u_y, y), 1/2 (pdv(u_y, z) + pdv(u_z, y)); 1/2 (pdv(u_x, z) + pdv(u_z, x)), 1/2 (pdv(u_z, y) + pdv(u_y, z)), pdv(u_z, z))
 $
 
 === Объемная деформация
@@ -375,9 +366,7 @@ $
 
 Соответственно первые 3 уравнения совместности
 $
-  pdv(epsilon_(x x), y, 2) + pdv(epsilon_(y y), x, 2) = pdv(, x, y) gamma_(x y) \
-  pdv(epsilon_(x x), z, 2) + pdv(epsilon_(z z), x, 2) = pdv(, x, z) gamma_(x z) \
-  pdv(epsilon_(y y), z, 2) + pdv(epsilon_(z z), y, 2) = pdv(, y, z) gamma_(y z)
+  pdv(epsilon_(x x), y, 2) + pdv(epsilon_(y y), x, 2) = pdv(, x, y) gamma_(x y); quad pdv(epsilon_(x x), z, 2) + pdv(epsilon_(z z), x, 2) = pdv(, x, z) gamma_(x z); quad pdv(epsilon_(y y), z, 2) + pdv(epsilon_(z z), y, 2) = pdv(, y, z) gamma_(y z)
 $
 
 А также посчитаем
@@ -431,10 +420,8 @@ $
 
 Отсюда имеем
 $
-  epsilon_(x x) = 1/E (sigma_(x x) - nu (sigma_(y y) + sigma_(z z))) \
-  epsilon_(y y) = 1/E (sigma_(y y) - nu (sigma_(x x) + sigma_(z z))) \
-  epsilon_(z z) = 1/E (sigma_(z z) - nu (sigma_(x x) + sigma_(y y))) \
-  gamma_(x y) = 1/G sigma_(x y); space gamma_(y z) = 1/G sigma_(y z); space gamma_(z x) = 1/G sigma_(z x)
+  epsilon_(x x) = 1/E (sigma_(x x) - nu (sigma_(y y) + sigma_(z z))); quad epsilon_(y y) = 1/E (sigma_(y y) - nu (sigma_(x x) + sigma_(z z))); quad epsilon_(z z) = 1/E (sigma_(z z) - nu (sigma_(x x) + sigma_(y y))) \
+  gamma_(x y) = 1/G sigma_(x y); quad gamma_(y z) = 1/G sigma_(y z); quad gamma_(z x) = 1/G sigma_(z x)
 $
 
 Суммарно получим
@@ -469,11 +456,8 @@ $
 
 Остальные напряжения
 $
-  sigma_(y y) = 2G epsilon_(y y) + lambda theta \
-  sigma_(z z) = 2G epsilon_(z z) + lambda theta \
-  sigma_(x y) = G gamma_(x y) \
-  sigma_(x z) = G gamma_(x z) \
-  sigma_(y z) = G gamma_(y z)
+  sigma_(y y) = 2G epsilon_(y y) + lambda theta; quad sigma_(z z) = 2G epsilon_(z z) + lambda theta \
+  sigma_(x y) = G gamma_(x y); quad sigma_(x z) = G gamma_(x z); quad sigma_(y z) = G gamma_(y z)
 $
 
 === Уравнение теории упругости в перемещениях
@@ -481,20 +465,18 @@ $
 #v(1em)
 
 $
-  pdv(sigma_(x x), x) + pdv(sigma_(x y), y) + pdv(sigma_(x z), z) + X = 0 \
-  sigma_(x x) = 2G pdv(u_x, x) + lambda theta \
-  sigma_(x y) = G (pdv(u_x, y) + pdv(u_y, x)) \
-  sigma_(x z) = G (pdv(u_z, x) + pdv(u_x, z)) \
-  theta = pdv(u_x, x) + pdv(u_y, y) + pdv(u_z, z) \
+  pdv(sigma_(x x), x) + pdv(sigma_(x y), y) + pdv(sigma_(x z), z) + X = 0,
+$
+
+где $sigma_(x x) = 2G pdv(u_x, x) + lambda theta$, $sigma_(x y) = G (pdv(u_x, y) + pdv(u_y, x))$, $sigma_(x z) = G (pdv(u_z, x) + pdv(u_x, z))$, $theta = pdv(u_x, x) + pdv(u_y, y) + pdv(u_z, z)$,
+$
   2G pdv(u_x, x, 2) + lambda pdv(theta, x) + G (pdv(u_x, y, 2) + pdv(u_y, x, y)) + G (pdv(u_z, x, z) + pdv(u_x, z, 2)) + X = 0 \
   G (pdv(u_x, x, 2) + pdv(u_x, y, 2) + pdv(u_x, z, 2)) + G pdv(, x) (pdv(u_x, x) + pdv(u_y, y) + pdv(u_z, z)) + lambda pdv(theta, x) + X = 0
 $
 
 Получим уравнения Ламе
 $
-  G laplace u_x + (G + lambda) pdv(theta, x) + X = 0 \
-  G laplace u_y + (G + lambda) pdv(theta, y) + Y = 0 \
-  G laplace u_z + (G + lambda) pdv(theta, z) + Z = 0
+  G laplace u_x + (G + lambda) pdv(theta, x) + X = 0; quad G laplace u_y + (G + lambda) pdv(theta, y) + Y = 0; quad G laplace u_z + (G + lambda) pdv(theta, z) + Z = 0
 $
 
 = Балочно-стержневые системы
@@ -504,7 +486,7 @@ $
 #v(1em)
 
 #grid(
-  columns: (2fr, 1fr),
+  columns: (3fr, 1fr),
   column-gutter: 1em,
   [
     Формула Чебышева
@@ -526,16 +508,17 @@ $
 #grid(
   columns: (1fr, 1.5fr),
   column-gutter: 1em,
+  align: center,
   [
     Свободные
     #figure(
-      image("source-figures/lect4-2.png"),
+      image("source-figures/lect4-2.png", width: 50%),
     )
   ],
   [
     Нормально закрепленные
     #figure(
-      image("source-figures/lect4-3.png"),
+      image("source-figures/lect4-3.png", width: 50%),
     )
   ],
 )
@@ -699,12 +682,15 @@ $
 
     Можно вырезать не только узлы, но и участки
     $
-      sum M_6: N_12 = 0 \
-      sum y: N_62 dot 1/sqrt(2) - P/2 = 0 => N_62 = sqrt(2)/2 P \
-      sum x: N_62 dot 1/sqrt(2) + N_56 - P = 0 => \ => N_56 = P - sqrt(2)/2 P dot 1/sqrt(2) = P/2
+      sum M_6: N_12 = 0
     $
   ],
 )
+
+$
+  sum y: N_62 dot 1/sqrt(2) - P/2 = 0 => N_62 = sqrt(2)/2 P \
+  sum x: N_62 dot 1/sqrt(2) + N_56 - P = 0 => N_56 = P - sqrt(2)/2 P dot 1/sqrt(2) = P/2
+$
 
 == Перемещения стержневых систем
 
@@ -1505,11 +1491,9 @@ $
 
 Преобразуем следующую систему $A_"уголка" = 300 "мм"^2$
 $
-  B_1 = 300 + (3 dot 400)/6 (2 + (-200)/200) + (2 dot 600)/6 (2 + 150/200) = 1050 = B_6 \
-  B_2 = B_5 = 300 dot 2 + (2 dot 600)/6 (2 + 200/150) + (2.5 dot 300)/6 (2 + (-150)/150) + (1.5 dot 600)/6 (2 + 100/150) = 1791.7 \
-$
-$
-  B_3 = B_4 = 891.7
+  & B_1 = 300 + (3 dot 400)/6 (2 + (-200)/200) + (2 dot 600)/6 (2 + 150/200) = 1050 = B_6 \
+  & B_2 = B_5 = 300 dot 2 + (2 dot 600)/6 (2 + 200/150) + (2.5 dot 300)/6 (2 + (-150)/150) + (1.5 dot 600)/6 (2 + 100/150) = 1791.7 \
+  & B_3 = B_4 = 891.7
 $
 
 Найдем момент инерции системы относительно оси $x$
@@ -1538,7 +1522,7 @@ $
 #v(1em)
 
 #grid(
-  columns: (1.5fr, 1fr),
+  columns: (2fr, 1fr),
   column-gutter: 1em,
   [
     Пластины -- тела, у которого один из характерных размеров сильно меньше двух других. Эта характеристика называется толщиной, обозначим как $h$. Прерывистой линией обозначена срединная поверхность
@@ -1594,10 +1578,10 @@ $
 
 Получим соотношения Коши для данного случая
 $
-  epsilon_(x x) = pdv(u_x, x), space epsilon_(y y) = pdv(u_y, y), space epsilon_(z z) = pdv(u_z, z) \
-  gamma_(x y) = pdv(u_x, y) + pdv(u_y, x), space gamma_(y z) = pdv(u_y, z) + pdv(u_z, y), space gamma_(x z) = pdv(u_x, z) + pdv(u_z, x) \
-  epsilon_(x x) = -z pdv(w, x, 2), space epsilon_(y y) = -z pdv(w, y, 2), space epsilon_(z z) approx 0 \
-  gamma_(x y) = -2z pdv(w, x, y), space gamma_(y z) approx 0, space gamma_(x z) approx 0
+  & epsilon_(x x) = pdv(u_x, x), space epsilon_(y y) = pdv(u_y, y), space epsilon_(z z) = pdv(u_z, z) \
+  & gamma_(x y) = pdv(u_x, y) + pdv(u_y, x), space gamma_(y z) = pdv(u_y, z) + pdv(u_z, y), space gamma_(x z) = pdv(u_x, z) + pdv(u_z, x) \
+  & epsilon_(x x) = -z pdv(w, x, 2), space epsilon_(y y) = -z pdv(w, y, 2), space epsilon_(z z) approx 0 \
+  & gamma_(x y) = -2z pdv(w, x, y), space gamma_(y z) approx 0, space gamma_(x z) approx 0
 $
 
 Из этого получается $sigma_(z z) approx 0$, возникает плосконапряженное состояние
@@ -1674,7 +1658,7 @@ $
 Аналогично $N_y = N_(x y) = 0$.
 
 #grid(
-  columns: (1fr, 3fr),
+  columns: (1fr, 4fr),
   column-gutter: 1em,
   [
     #figure(
@@ -1694,19 +1678,17 @@ $
     $
       mat(kappa_x, kappa_(x y); kappa_(x y), kappa_y)
     $
-
-    Для кривизны можно так же рисовать круг Мора.
-
-    Первый инвариант -- Гауссова кривизна -- $kappa_1 kappa_2$, второй инвариант -- средняя кривизна -- $kappa_x + kappa_y$
   ],
 )
+
+Для кривизны можно так же рисовать круг Мора.
+
+Первый инвариант -- Гауссова кривизна -- $kappa_1 kappa_2$, второй инвариант -- средняя кривизна -- $kappa_x + kappa_y$
 
 Вернемся к той пластине. Подставим напряжения в погонные моменты
 $
   & M_x = -E/(1 - mu^2) (pdv(w, x, 2) + mu pdv(w, y, 2)) integral_(-h/2)^(h/2) z^2 dd(z), \
-  & M_x = -D (pdv(w, x, 2) + mu pdv(w, y, 2)), \
-  & M_y = -D (pdv(w, y, 2) + mu pdv(w, x, 2)), \
-  & M_(x y) = -D (1 - mu) pdv(w, x, y)
+  & M_x = -D (pdv(w, x, 2) + mu pdv(w, y, 2)); quad M_y = -D (pdv(w, y, 2) + mu pdv(w, x, 2)); quad M_(x y) = -D (1 - mu) pdv(w, x, y),
 $
 где $D = (E h^3)/(12(1 - mu^2))$ -- изгибная жесткость пластины (цилиндрическая жесткость).
 
@@ -1827,9 +1809,7 @@ $
 
 Найдем остальные уравнения из уравнений равновесия
 $
-  pdv(sigma_(x x), x) + pdv(sigma_(x y), y) + pdv(sigma_(x z), z) = 0 \
-  pdv(sigma_(x y), x) + pdv(sigma_(y y), y) + pdv(sigma_(y z), z) = 0 \
-  pdv(sigma_(x z), x) + pdv(sigma_(y z), y) + pdv(sigma_(z z), z) = 0
+  pdv(sigma_(x x), x) + pdv(sigma_(x y), y) + pdv(sigma_(x z), z) = 0; quad pdv(sigma_(x y), x) + pdv(sigma_(y y), y) + pdv(sigma_(y z), z) = 0; quad pdv(sigma_(x z), x) + pdv(sigma_(y z), y) + pdv(sigma_(z z), z) = 0
 $
 
 Подставим известные значения
