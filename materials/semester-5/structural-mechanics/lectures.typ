@@ -2008,8 +2008,226 @@ $
   ],
   [
     $
-      N_1 sin theta 2pi R = Phi,
+      N_1 sin theta 2pi r = Phi,
     $
     где $Phi$ -- результирующая внешних сил, действующих на отсеченную часть.
+
+    Тогда запишем
+    $
+      N_1 = Phi/(2pi R_2 sin^2 theta)
+    $
   ],
 )
+
+#grid(
+  columns: (1fr, 3.5fr),
+  column-gutter: 1em,
+  [
+    #figure(
+      image("source-figures/lect14-1.png"),
+    )
+  ],
+  [
+    $
+      Phi = Phi_0 + 2pi integral_0^(S_1) (p'_n cos theta' + p'_t sin theta') r' dd(s'_1)
+    $
+    $dd(s'_1) = dd(r')/(cos theta')$
+    $
+      Phi = Phi_0 + 2pi integral_(r_0)^r (p'_n - p'_t tg theta') r' dd(r')
+    $
+  ],
+)
+
+Или положим $dd(s'_1) = R'_1 dd(theta')$, $r' = R'_2 sin theta'$
+$
+  Phi = Phi_0 + 2pi integral_(theta_0)^theta (p'_n cos theta' - p'_t sin theta') R'_1 R'_2 sin theta' dd(theta')
+$
+
+#grid(
+  columns: (4fr, 1fr),
+  column-gutter: 1em,
+  [
+    Пусть к оболочке приложено только внутреннее равномерное давление и оболочка замкнута в вершине.
+
+    $p_t = 0$, $p_n = 0$, $Phi_0 = 0$, $r_0 = 0$:
+    $
+      Phi = 2pi integral_0^r p r' dd(r') = 2pi p evaluated(r'^2/2)_0^r = pi r^2 p \
+      N_1 = (pi r^2 p)/(2pi R_2 sin^2 theta) = (r^2 p)/(2R_2 sin^2 theta), space r = R_2 sin theta
+    $
+    $
+      N_1 = (p R_2^2 sin^2 theta)/(2R_2 sin^2 theta) = (p R_2)/2
+    $
+  ],
+  [
+    #figure(
+      image("source-figures/lect14-2.png"),
+    )
+  ],
+)
+
+Подставим в уравнение Лапласа
+$
+  N_2 = R_2 (p - N_1/R_1) = p R_2 - R_2/R_1 N_1 = p R_2 - R_2/R_1 dot (p R_2)/2 = (p R_2)/2 (2 - R_2/R_1)
+$
+
+Первый пример -- сферическая оболочка. $R_1 = R_2 = R$. $N_1 = N_2 = (p R)/2 => sigma_11 = sigma_22 = (p R)/(2delta)$.
+
+Второй пример -- цилиндрическая оболочка (сверху замкнуто, снизу днище). $R_1 = oo$, $R_2 = R$.
+$
+  N_2 = (p R)/2 => N_1 = (p R)/2 (2 - R/oo) = p R => sigma_11 = (p R)/(2delta), space sigma_22 = (P R)/delta
+$
+
+#grid(
+  columns: (4fr, 1fr),
+  column-gutter: 1em,
+  [
+    Коническая оболочка. $R_1 = oo$, $R_2 = r/(cos alpha)$
+    $
+      N_1 = (p r)/(2cos alpha), space N_2 = (p r)/(cos alpha)
+    $
+  ],
+  [
+    #figure(
+      image("source-figures/lect14-3.png"),
+    )
+  ],
+)
+
+== Пределы применимости безмоментной теории
+
+#v(1em)
+
+Разделим оболочку, образованную из цилиндра с днищем и полусферы сверху.
+
+В полусфере
+$
+  sigma_11 = sigma_22 = (p R)/(2delta) \
+  epsilon_22 = 1/E (sigma_22 - mu sigma_11 - mu sigma_33) = 1/E ((p R)/(2delta) - mu (p R)/(2delta)) = (p R)/(2E delta) (1 - mu)
+$
+$epsilon_22$ -- изменение длины окружности, отнесенная к ее первоначальной длине. Пусть дана окружность, и её радиус увеличился на величину $Delta_1$
+$
+  epsilon_22 = (2pi (R + Delta_1) - 2pi R)/(2pi R) = Delta_1/R => Delta_1 = R epsilon_22 = (p R^2)/(2 E delta) (1 - mu)
+$
+
+Для цилиндра
+$
+  sigma_11 = (p R)/(2delta), space sigma_22 = (p R)/delta \
+  epsilon_22 = 1/E (sigma_22 - mu sigma_11) = (p R)/(2E delta) (2 - mu)
+$
+Аналогично полусфере
+$
+  Delta_2 = (p R^2)/(2E delta) (2 - mu)
+$
+
+Зона стыка тогда становится несовместной в виду различных изменений толщин на отдельных участках. Безмоментное состояние нарушается
++ При резких изменениях геометрии (скачкообразно меняется радиус кривизны или толщины)
++ При резком изменении нагрузки
++ В местах закрепления
+
+= Устойчивость пластин
+
+#v(1em)
+
+Допустим у нас есть плоские напряжения $sigma_(x x)^0 (x, y)$, $sigma_(y y)^0 (x, y)$, $sigma_(x y)^0 (x, y)$, тогда
+$
+  N_x (x, y) = h sigma_(x x)^0; space N_y (x, y) = h sigma_(y y)^0; space N_(x y) (x, y) = h sigma_(x y)^0
+$
+
+Уравнение равновесия
+$
+  pdv(N_x, x) + pdv(N_(x y), y) = 0; space pdv(N_(x y), y) + pdv(N_y, y) = 0
+$
+
+Предположим, что равновесие пластины возможно только при наличии прогиба $w(x, y)$
+$
+  M_x = -D (pdv(w, x, 2) + mu pdv(w, y, 2)), space M_y = -D (pdv(w, y, 2) + mu pdv(w, x, 2)) \
+  M_(x y) = -D (1 - mu) pdv(w, x, y) \
+$
+
+Вырежем кусок пластины, условие равновесия элемента на ось $z$
+$
+  z_Q + z_N_x + z_N_y + z_N_(x y) = 0
+$
+
+Предполагаем, что перерезывающие силы проецируются на $z$ в натуральную величину
+$
+  z_Q = (Q_x + pdv(Q_x, x) dd(x)) dd(y) - Q_x dd(y) + (Q_y + pdv(Q_y, y) dd(y)) dd(x) - Q_y dd(x) = (pdv(Q_x, x) + pdv(Q_y, y)) dd(x, y) \
+  z_N_x = (N_x + pdv(N_x, x) dd(x)) dd(y) (pdv(w, x) + pdv(w, x, 2) dd(x) - N_x dd(y) pdv(w, x))
+$
+
+Убираем бесконечно малые третьего порядка
+$
+      z_N_x & = (N_x pdv(w, x, 2) + pdv(N_x, x) pdv(w, x)) dd(x, y) \
+      z_N_y & = (N_y pdv(w, y, 2) + pdv(N_y, y) pdv(w, y)) dd(x, y) \
+  z_N_(x y) & = (N_(x y) + pdv(N_(x y), x) dd(x)) dd(y) (pdv(w, y) + pdv(w, x, y) dd(x)) - N_(x y) dd(y) pdv(w, y) + \
+            & + (N_(x y) + pdv(N_(x y), y) dd(y)) dd(x) (pdv(w, x) + pdv(w, x, y) dd(x)) - N_(x y) dd(x) pdv(w, x) \
+  z_N_(x y) & = (2N_(x y) pdv(w, x, y) + pdv(N_(x y), x) pdv(w, y) + pdv(N_(x y), y) pdv(w, x)) dd(x, y)
+$
+
+Итого уравнение равновесия
+$
+  pdv(Q_x, x) + pdv(Q_y, y) + N_x pdv(w, x, 2) + N_y pdv(w, y, 2) + 2N_(x y) pdv(w, x, y) + cancel((pdv(N_x, x) + pdv(N_(x y), y)) pdv(w, x)) + cancel((pdv(N_(x y), x) + pdv(N_y, y)) pdv(w, y)) = 0 \
+  pdv(Q_x, x) + pdv(Q_y, y) + N_x pdv(w, x, 2) + N_y pdv(w, y, 2) + 2N_(x y) pdv(w, x, y) = 0 \
+  D nabla^2 nabla^2 w = N_x pdv(w, x, 2) + N_y pdv(w, y, 2) + 2N_(x y) pdv(w, x, y)
+$
+
+#grid(
+  columns: (2fr, 1fr),
+  column-gutter: 1em,
+  [
+    Рассмотрим пример: $N_x = -N$, $N_y = 0$, $N_(x y) = 0$
+
+    $
+      D (pdv(w, x, 4) + 2pdv(w, x, y, [2, 2]) + pdv(w, y, 4)) + N pdv(w, x, 2) = 0
+    $
+
+    ГУ: $w = 0$, $pdv(w, x, 2) = 0$ при $x = 0$ и $x = a$; $w = 0$, $pdv(w, y, 2) = 0$ при $y = 0$ и $y = b$
+  ],
+  [
+    #figure(
+      image("source-figures/lect14-4.png"),
+    )
+  ],
+)
+
+Найдем $w(x, y)$ в виде
+$
+  w(x, y) = A sin (m pi x)/a sin (n pi y)/b,
+$
+где $m$, $n$ -- целые положительные, $A$ -- постоянная. $m$ -- число полуволн в продольном направлении, $n$ -- число полуволн в поперечном направлении.
+
+Подставим
+$
+  A [D ((m^4 pi^4)/a^4 + 2 (m^2 pi^2)/a^2 (n^2 pi^2)/b^2 + (n^4 pi^4)/b^4) - N (m^2 pi^2)/a^2] sin (m pi x)/a sin (n pi x)/b = 0, \
+  N = D a^2/(m^2 pi^2) ((m^4 pi^4)/a^4 + 2 (m^2 pi^2)/a^2 (n^2 pi^2)/b^2 + (n^4 pi^4)/b^4) = D a^2/(m^2 pi^2) dot (m^2 pi^2)/(a^2) dot pi^2/b^2 ((m^2 b^2)/a^2 + 2n^2 + n^4/m^2 a^2/b^2),
+$
+снова обозначим $gamma = a/b$
+$
+  N = (pi^2 D)/b^2 (m/gamma + n^2 (gamma)/m)^2
+$
+
+Наименьшее значение при $n = 1$
+$
+  N_"кр" = k (pi^2 D)/b^2, \
+  k = (m/gamma + gamma/m)^2
+$
+
+Представим, что $m$ непрерывна
+$
+  k = m^2/gamma^2 + 2 + gamma^2/m^2 \
+  dv(k, m) = (2m)/gamma^2 - (2gamma^2)/m^3 = 0 => m = gamma => k_min = 4,
+$
+или же
+$
+  k = (1/gamma + gamma)^2
+$
+
+Критическое напряжение
+$
+  sigma_"кр" = N_"кр"/h = 1/h k pi^2/b^2 (E h^3)/(12(1 - mu^2)) = pi^2/(12(1 - mu^2)) (k E)/(b/h)^2
+$
+
+Если принять $mu = 0.3$
+$
+  pi^2/(12(1 - mu^2)) approx 0.9 => sigma_"кр" = (0.9k E)/(b/h)^2
+$

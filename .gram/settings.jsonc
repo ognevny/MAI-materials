@@ -18,6 +18,11 @@
       },
     },
   },
+  "languages": {
+    "YAML": {
+      "language_servers": ["!yaml-language-server", "zizmor-lsp"]
+    }
+  },
   "soft_wrap": "bounded",
   "file_scan_exclusions": ["materials/semester-*/*/meta.typ"],
 }

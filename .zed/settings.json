@@ -10,10 +10,18 @@
             "args": ["--data-plane-host=127.0.0.1:23625", "--invert-colors=never"]
           }
         },
-        "syntaxOnly": "onPowerSaving"
+        "syntaxOnly": "onPowerSaving",
+        "lint": {
+          "enabled": true
+        }
       }
     }
   },
+  "languages": {
+    "YAML": {
+      "language_servers": ["!yaml-language-server", "zizmor-lsp"]
+    }
+  },
   "soft_wrap": "bounded",
-  "file_scan_exclusions": ["meta.typ"]
+  "file_scan_exclusions": ["materials/semester-*/*/meta.typ"]
 }
