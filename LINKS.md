@@ -30,7 +30,7 @@
   - [Лекции по Уравнениям математической физики](https://github.com/ognevny/MAI-materials/releases/download/latest/Lectures_of_Equations-of-mathematical-physics.pdf)
   - [Семинары по Метрологии и стандартизации](https://github.com/ognevny/MAI-materials/releases/download/latest/Seminars_of_Metrology-and-standardization.pdf)
   - [Семинары по Термодинамике и теплопередаче](https://github.com/ognevny/MAI-materials/releases/download/latest/Seminars_of_Thermodynamics-and-heat-transfer.pdf)
-  - Семинары по Уравнениям математической физики смотрите в ЛМС
+  - [Семинары по Уравнениям математической физики](https://github.com/ognevny/MAI-materials/releases/download/latest/Seminars_of_Equations-of-mathematical-physics.pdf)
 
 - 5 семестр
   - [Лекции по Аэродинамике](https://github.com/ognevny/MAI-materials/releases/download/latest/Lectures_of_Aerodynamics.pdf)

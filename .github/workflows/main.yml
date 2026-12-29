@@ -89,6 +89,7 @@ jobs:
           declare -A seminars_4=(
             [metrology]='Metrology-and-standardization'
             [thermodynamics_heat_transfer]='Thermodynamics-and-heat-transfer'
+            [equations_of_math_phys]='Equations-of-mathematical-physics'
           )
 
           declare -A seminars_5=(
